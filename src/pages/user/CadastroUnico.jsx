@@ -133,6 +133,133 @@ export default function CadastroUnico() {
         </div>
       </section>
 
+      {/* Origem dos Dados — Golden Record / VUC */}
+      <section className="bg-[#fafafa]">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-2 text-center">
+            Origem dos Dados
+          </h2>
+          <p className="text-sm text-[#69656c] text-center mb-4 max-w-2xl mx-auto">
+            A base inicial que alimenta o Cadastro Unico e o <strong className="text-[#1a1a1a]">Golden Record da VUC (MDM)</strong>.
+            Apos todos os produtos estarem integrados ao SSO, o papel se inverte:
+            o Cadastro Unico passa a ser a fonte primaria de dados, alimentando a VUC.
+          </p>
+
+          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            {/* Cenario Atual */}
+            <div className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-6">
+              <div className="flex items-center gap-2 mb-4">
+                <span className="px-3 py-1 rounded-full bg-[#f59e0b]/10 text-[#f59e0b] text-xs font-bold">Cenario Atual</span>
+              </div>
+              <svg viewBox="0 0 340 280" className="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                {/* Produtos */}
+                <rect x="10" y="20" width="90" height="36" rx="18" fill="#3b82f6" fillOpacity="0.08" stroke="#3b82f6" strokeWidth="1" strokeOpacity="0.3"/>
+                <text x="55" y="42" textAnchor="middle" fill="#3b82f6" fontSize="9" fontWeight="600">Produtos Afya</text>
+
+                {/* Arrow to MDM */}
+                <line x1="100" y1="38" x2="140" y2="38" stroke="#69656c" strokeWidth="1" strokeOpacity="0.3" markerEnd="url(#arrowCurrent)"/>
+                <text x="120" y="30" textAnchor="middle" fill="#9ca3af" fontSize="7">Dados Cadastrais</text>
+
+                {/* MDM */}
+                <rect x="140" y="10" width="100" height="56" rx="12" fill="#8b5cf6" fillOpacity="0.08" stroke="#8b5cf6" strokeWidth="1.5" strokeOpacity="0.4"/>
+                <text x="190" y="34" textAnchor="middle" fill="#8b5cf6" fontSize="10" fontWeight="700">MDM</text>
+                <text x="190" y="48" textAnchor="middle" fill="#8b5cf6" fontSize="7" fontWeight="500">Golden Record</text>
+
+                {/* MDM outputs */}
+                <line x1="190" y1="66" x2="80" y2="120" stroke="#69656c" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="4 3"/>
+                <line x1="190" y1="66" x2="190" y2="120" stroke="#69656c" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="4 3"/>
+                <line x1="190" y1="66" x2="300" y2="120" stroke="#69656c" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="4 3"/>
+
+                {/* CDP */}
+                <rect x="40" y="120" width="80" height="32" rx="16" fill="#10b981" fillOpacity="0.08" stroke="#10b981" strokeWidth="1" strokeOpacity="0.3"/>
+                <text x="80" y="140" textAnchor="middle" fill="#10b981" fontSize="9" fontWeight="600">CDP</text>
+
+                {/* BI */}
+                <rect x="150" y="120" width="80" height="32" rx="16" fill="#f59e0b" fillOpacity="0.08" stroke="#f59e0b" strokeWidth="1" strokeOpacity="0.3"/>
+                <text x="190" y="140" textAnchor="middle" fill="#f59e0b" fontSize="9" fontWeight="600">BI</text>
+
+                {/* CadUnico */}
+                <rect x="260" y="120" width="80" height="32" rx="16" fill="#ce0058" fillOpacity="0.08" stroke="#ce0058" strokeWidth="1" strokeOpacity="0.3"/>
+                <text x="300" y="140" textAnchor="middle" fill="#ce0058" fontSize="9" fontWeight="600">CadUnico</text>
+
+                {/* Bases externas */}
+                <rect x="20" y="190" width="120" height="32" rx="16" fill="#3b82f6" fillOpacity="0.06" stroke="#3b82f6" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="4 3"/>
+                <text x="80" y="210" textAnchor="middle" fill="#3b82f6" fontSize="8" fontWeight="500">DataSUS, CFM, BigData</text>
+                <line x1="140" y1="206" x2="190" y2="66" stroke="#3b82f6" strokeWidth="1" strokeOpacity="0.15" strokeDasharray="4 3"/>
+
+                {/* Leads */}
+                <rect x="180" y="190" width="140" height="32" rx="16" fill="#f59e0b" fillOpacity="0.06" stroke="#f59e0b" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="4 3"/>
+                <text x="250" y="210" textAnchor="middle" fill="#f59e0b" fontSize="8" fontWeight="500">Salesforce, HubSpot, RD</text>
+                <line x1="250" y1="190" x2="210" y2="66" stroke="#f59e0b" strokeWidth="1" strokeOpacity="0.15" strokeDasharray="4 3"/>
+
+                {/* Nota */}
+                <text x="170" y="260" textAnchor="middle" fill="#9ca3af" fontSize="7" fontStyle="italic">Carga inicial e atualizacoes ate finalizacao da integracao</text>
+
+                <defs>
+                  <marker id="arrowCurrent" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#69656c" fillOpacity="0.4"/></marker>
+                </defs>
+              </svg>
+            </div>
+
+            {/* Cenario Futuro */}
+            <div className="bg-white rounded-3xl border border-[#10b981]/20 p-6">
+              <div className="flex items-center gap-2 mb-4">
+                <span className="px-3 py-1 rounded-full bg-[#10b981]/10 text-[#10b981] text-xs font-bold">Cenario Futuro</span>
+              </div>
+              <svg viewBox="0 0 340 280" className="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                {/* Produtos */}
+                <rect x="10" y="20" width="80" height="36" rx="18" fill="#3b82f6" fillOpacity="0.08" stroke="#3b82f6" strokeWidth="1" strokeOpacity="0.3"/>
+                <text x="50" y="42" textAnchor="middle" fill="#3b82f6" fontSize="9" fontWeight="600">Produtos</text>
+
+                {/* SSO */}
+                <rect x="110" y="20" width="60" height="36" rx="18" fill="#ce0058" fillOpacity="0.1" stroke="#ce0058" strokeWidth="1.5" strokeOpacity="0.4"/>
+                <text x="140" y="42" textAnchor="middle" fill="#ce0058" fontSize="9" fontWeight="700">SSO</text>
+                <line x1="90" y1="38" x2="110" y2="38" stroke="#69656c" strokeWidth="1" strokeOpacity="0.3"/>
+
+                {/* MDM */}
+                <rect x="190" y="10" width="100" height="56" rx="12" fill="#8b5cf6" fillOpacity="0.08" stroke="#8b5cf6" strokeWidth="1.5" strokeOpacity="0.4"/>
+                <text x="240" y="34" textAnchor="middle" fill="#8b5cf6" fontSize="10" fontWeight="700">MDM</text>
+                <text x="240" y="48" textAnchor="middle" fill="#8b5cf6" fontSize="7" fontWeight="500">Golden Record</text>
+                <line x1="170" y1="38" x2="190" y2="38" stroke="#69656c" strokeWidth="1" strokeOpacity="0.3"/>
+
+                {/* CadUnico → MDM (invertido) */}
+                <rect x="10" y="100" width="100" height="40" rx="20" fill="#ce0058" fillOpacity="0.08" stroke="#ce0058" strokeWidth="1.5" strokeOpacity="0.4"/>
+                <text x="60" y="118" textAnchor="middle" fill="#ce0058" fontSize="9" fontWeight="700">CadUnico</text>
+                <text x="60" y="130" textAnchor="middle" fill="#ce0058" fontSize="7" fontWeight="500">AfyaID</text>
+                <line x1="110" y1="120" x2="190" y2="50" stroke="#ce0058" strokeWidth="1.5" strokeOpacity="0.3" markerEnd="url(#arrowFuture)"/>
+                <text x="155" y="78" textAnchor="middle" fill="#ce0058" fontSize="7" fontWeight="600">Alimenta</text>
+
+                {/* MDM outputs */}
+                <line x1="240" y1="66" x2="170" y2="180" stroke="#69656c" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="4 3"/>
+                <line x1="240" y1="66" x2="300" y2="180" stroke="#69656c" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="4 3"/>
+
+                {/* CDP */}
+                <rect x="120" y="180" width="100" height="32" rx="16" fill="#10b981" fillOpacity="0.08" stroke="#10b981" strokeWidth="1" strokeOpacity="0.3"/>
+                <text x="170" y="194" textAnchor="middle" fill="#10b981" fontSize="8" fontWeight="600">CDP</text>
+                <text x="170" y="205" textAnchor="middle" fill="#10b981" fontSize="6">Inteligencia de Segmentacao</text>
+
+                {/* BI + Lakehouse */}
+                <rect x="250" y="180" width="80" height="32" rx="16" fill="#f59e0b" fillOpacity="0.08" stroke="#f59e0b" strokeWidth="1" strokeOpacity="0.3"/>
+                <text x="290" y="194" textAnchor="middle" fill="#f59e0b" fontSize="8" fontWeight="600">BI</text>
+                <text x="290" y="205" textAnchor="middle" fill="#f59e0b" fontSize="6">+ Lakehouse</text>
+
+                {/* Audiencia */}
+                <rect x="120" y="230" width="100" height="28" rx="14" fill="#10b981" fillOpacity="0.06" stroke="#10b981" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="4 3"/>
+                <text x="170" y="248" textAnchor="middle" fill="#10b981" fontSize="7" fontWeight="500">Audiencia Segmentada</text>
+                <line x1="170" y1="212" x2="170" y2="230" stroke="#10b981" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="4 3"/>
+
+                {/* Nota */}
+                <text x="170" y="275" textAnchor="middle" fill="#10b981" fontSize="7" fontStyle="italic" fontWeight="600">CadUnico como fonte primaria de dados</text>
+
+                <defs>
+                  <marker id="arrowFuture" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#ce0058" fillOpacity="0.5"/></marker>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Aggregation not Deduplication */}
       <section className="bg-[#fafafa]">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">
@@ -243,12 +370,13 @@ export default function CadastroUnico() {
       {/* Data Sources */}
       <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">
         <h2 className="text-2xl font-bold text-[#1a1a1a] mb-6 text-center">Fontes de Dados</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 max-w-5xl mx-auto">
           {[
             { source: "Portal Afya", status: "Importado", color: "#10b981", icon: "✅" },
             { source: "Medcel", status: "Importado", color: "#10b981", icon: "✅" },
-            { source: "WhiteBook", status: "Em importação", color: "#f59e0b", icon: "⏳" },
-            { source: "VUC (MDM)", status: "Golden Copy", color: "#8b5cf6", icon: "🏆" },
+            { source: "Receita Pro", status: "Importado", color: "#10b981", icon: "✅" },
+            { source: "WhiteBook", status: "Importando", color: "#f59e0b", icon: "⏳" },
+            { source: "VUC (MDM)", status: "Golden Record", color: "#8b5cf6", icon: "🏆" },
           ].map(s => (
             <div key={s.source} className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-5 text-center">
               <span className="text-xl mb-2 block">{s.icon}</span>

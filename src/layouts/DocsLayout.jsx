@@ -3,7 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import {
   Home, Network, Rocket, Code2, LayoutGrid, Users, HelpCircle,
   FileText, ClipboardCheck, Menu, X, ChevronRight,
-  ExternalLink, Target
+  ExternalLink, Target, Shield
 } from "lucide-react";
 
 const NAV = [
@@ -11,6 +11,7 @@ const NAV = [
   { to: "/architecture", icon: Network, label: "Arquitetura", badge: null },
   { to: "/getting-started", icon: Rocket, label: "Como Começar", badge: "novo" },
   { to: "/api", icon: Code2, label: "Guia de APIs", badge: null },
+  { to: "/integration-guide", icon: Shield, label: "Modelo de Integração", badge: "novo" },
   { to: "/screens", icon: LayoutGrid, label: "Telas e UX", badge: null },
   { to: "/team", icon: Users, label: "Time e Contato", badge: null },
   { to: "/faq", icon: HelpCircle, label: "FAQ Técnico", badge: null },

@@ -14,6 +14,7 @@ const Faq = lazy(() => import("./pages/Faq"));
 const Changelog = lazy(() => import("./pages/Changelog"));
 const ActionPlan = lazy(() => import("./pages/ActionPlan"));
 const Roadmap = lazy(() => import("./pages/Roadmap"));
+const IntegrationGuide = lazy(() => import("./pages/IntegrationGuide"));
 
 /* ── Executive / User-facing Pages ─────────────────────────── */
 const UserHome = lazy(() => import("./pages/user/UserHome"));
@@ -23,6 +24,7 @@ const Ecosystem = lazy(() => import("./pages/user/Ecosystem"));
 const UserArchitecture = lazy(() => import("./pages/user/UserArchitecture"));
 const UserRoadmap = lazy(() => import("./pages/user/UserRoadmap"));
 const UserTeam = lazy(() => import("./pages/user/UserTeam"));
+const IntegrationModel = lazy(() => import("./pages/user/IntegrationModel"));
 
 function DocsLoader() {
   return (
@@ -60,6 +62,7 @@ export default function App() {
               <Route path="/ecosystem" element={<Ecosystem />} />
               <Route path="/architecture" element={<UserArchitecture />} />
               <Route path="/roadmap" element={<UserRoadmap />} />
+              <Route path="/integration-model" element={<IntegrationModel />} />
             </Routes>
           </Suspense>
         </UserLayout>
@@ -80,6 +83,7 @@ export default function App() {
               <Route path="/changelog" element={<Changelog />} />
               <Route path="/action-plan" element={<ActionPlan />} />
               <Route path="/roadmap" element={<Roadmap />} />
+              <Route path="/integration-guide" element={<IntegrationGuide />} />
             </Routes>
           </Suspense>
         </DocsLayout>

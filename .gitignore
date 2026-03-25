@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Documentos fonte (conteudo implementado nas paginas)
+portal_dev_sso.md
+portal_exec_sso.md

@@ -22,11 +22,12 @@ const STEPS = [
   },
   {
     number: "03",
-    title: "Identificação do usuário",
-    subtitle: "Resolução inteligente de identidade",
-    desc: "O sistema busca o email/CPF no Cadastro Único. Se encontra, mostra campo de senha. Se não encontra, direciona para criação de conta.",
+    title: "Identificacao do usuario",
+    subtitle: "Resolucao inteligente de identidade",
+    desc: "O sistema busca o email/CPF no Cadastro Unico. Se encontra, mostra campo de senha. Se nao encontra, direciona para criacao de conta.",
     visual: "identify",
     detail: "Cascata de matching: CPF (perfeito) → Email+CPF → dados complementares.",
+    extra: "Ao navegar do produto A para o produto B, o sistema checa automaticamente se o usuario possui todos os campos obrigatorios do produto de destino. Caso nao tenha, solicita apenas os dados faltantes.",
     color: "#8b5cf6",
   },
   {
@@ -259,6 +260,12 @@ export default function LoginJourney() {
                       <span className="text-xs">💡</span>
                       <p className="text-xs text-[#69656c] leading-relaxed">{step.detail}</p>
                     </div>
+                    {step.extra && (
+                      <div className="flex items-start gap-2 px-4 py-3 rounded-2xl bg-[#8b5cf6]/5 border border-[#8b5cf6]/10 mt-3">
+                        <span className="text-xs">🔄</span>
+                        <p className="text-xs text-[#49494d] leading-relaxed">{step.extra}</p>
+                      </div>
+                    )}
                   </div>
 
                   {/* Right: Visual */}

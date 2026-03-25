@@ -81,22 +81,24 @@ const BENTO_ITEMS = [
 ];
 
 const PRODUCTS = [
-  { name: "Portal Afya", status: "live", color: "emerald" },
-  { name: "Medcel", status: "live", color: "emerald" },
-  { name: "WhiteBook", status: "importing", color: "amber" },
-  { name: "iClinic", status: "planned", color: "slate" },
-  { name: "Afya One", status: "integrating", color: "blue" },
-  { name: "Afya Papers", status: "planned", color: "slate" },
-  { name: "Glic", status: "planned", color: "slate" },
-  { name: "RX PRO", status: "planned", color: "slate" },
-  { name: "Educação Médica", status: "planned", color: "slate" },
+  { name: "Receita Pro", status: "live", color: "emerald" },
+  { name: "Marketplace", status: "live", color: "emerald" },
+  { name: "Afya One", status: "live", color: "emerald" },
+  { name: "Portal Afya", status: "backlog", color: "slate" },
+  { name: "Medcel", status: "backlog", color: "slate" },
+  { name: "WhiteBook", status: "backlog", color: "slate" },
+  { name: "iClinic", status: "backlog", color: "slate" },
+  { name: "Afya Papers", status: "backlog", color: "slate" },
+  { name: "Educacao Medica", status: "backlog", color: "slate" },
+  { name: "Glic", status: "backlog", color: "slate" },
+  { name: "RX PRO", status: "backlog", color: "slate" },
+  { name: "iClinic Pay", status: "backlog", color: "slate" },
+  { name: "Medical Harbour", status: "backlog", color: "slate" },
 ];
 
 const STATUS_MAP = {
   live: { label: "Integrado", bg: "bg-emerald-500/10", text: "text-emerald-400", dot: "bg-emerald-400" },
-  importing: { label: "Importando", bg: "bg-amber-500/10", text: "text-amber-400", dot: "bg-amber-400" },
-  integrating: { label: "Integrando", bg: "bg-blue-500/10", text: "text-blue-400", dot: "bg-blue-400" },
-  planned: { label: "Planejado", bg: "bg-slate-500/10", text: "text-slate-400", dot: "bg-slate-400" },
+  backlog: { label: "Backlog", bg: "bg-slate-500/10", text: "text-slate-500", dot: "bg-slate-500" },
 };
 
 export default function Home() {

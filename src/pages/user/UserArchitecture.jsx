@@ -152,7 +152,7 @@ export default function UserArchitecture() {
             },
             {
               quarter: "Q3 2026", status: "planned", title: "Escala",
-              items: ["Integração iClinic", "Integração Afya Papers", "Self-service onboarding para produtos", "API Salesforce de sincronização"],
+              items: ["Integração iClinic", "Integração Whitebook", "Self-service onboarding para produtos", "API Salesforce de sincronização"],
             },
             {
               quarter: "Q4 2026", status: "planned", title: "Maturidade",

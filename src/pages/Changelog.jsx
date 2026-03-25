@@ -42,7 +42,7 @@ const RELEASES = [
     status: "planned",
     changes: [
       { type: "feature", text: "Integração iClinic" },
-      { type: "feature", text: "Integração Afya Papers" },
+      { type: "feature", text: "Integração Whitebook" },
       { type: "feature", text: "Self-service onboarding para novos produtos" },
       { type: "improvement", text: "API de sincronização com Salesforce" },
     ],

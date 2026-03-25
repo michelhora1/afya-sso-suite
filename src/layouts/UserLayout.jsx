@@ -5,6 +5,7 @@ import { useState } from "react";
 const NAV_LINKS = [
   { to: "/user", label: "Visão Geral", end: true },
   { to: "/user/login-journey", label: "Jornada de Login" },
+  { to: "/user/integration-model", label: "Modelo de Integração" },
   { to: "/user/cadastro-unico", label: "Cadastro Único" },
   { to: "/user/ecosystem", label: "Ecossistema" },
   { to: "/user/architecture", label: "Arquitetura" },

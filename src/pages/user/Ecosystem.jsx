@@ -1,24 +1,27 @@
 import { ArrowRight } from "lucide-react";
 
 const PRODUCTS = [
-  { name: "Portal Afya", area: "Conteúdo médico", audience: "Todos", status: "integrated", team: "Time Portal", desc: "Hub de conteúdo e notícias médicas por especialidade." },
-  { name: "Medcel", area: "Residência médica", audience: "Estudantes", status: "integrated", team: "Time Medcel", desc: "Preparação para residência com metodologia PACE." },
-  { name: "Afya One", area: "Plataforma unificada", audience: "Todos", status: "integrating", team: "Time Afya One", desc: "A plataforma unificada da Afya — principal produto estratégico." },
-  { name: "WhiteBook", area: "Decisão clínica", audience: "Médicos", status: "importing", team: "Time WhiteBook", desc: "Solução #1 para decisões clínicas baseadas em evidências." },
-  { name: "iClinic", area: "Gestão clínica", audience: "Médicos", status: "planned", team: "Time iClinic", desc: "Software de gestão para clínicas e consultórios." },
-  { name: "Afya Papers", area: "Títulos médicos", audience: "Médicos", status: "planned", team: "Time Papers", desc: "Preparação para provas de títulos de especialidades." },
-  { name: "Educação Médica", area: "Pós-graduação", audience: "Médicos", status: "planned", team: "Time Edu", desc: "Maior pós-graduação médica do Brasil (ex-IPEMED)." },
-  { name: "Glic", area: "Saúde digital", audience: "Pacientes", status: "planned", team: "Time Glic", desc: "App para diabetes, hipertensão e obesidade." },
-  { name: "RX PRO", area: "Farmacêutico", audience: "Médicos", status: "planned", team: "Time RX PRO", desc: "Canal entre laboratórios e médicos, amostras grátis." },
-  { name: "Medical Harbour", area: "Educação global", audience: "Educadores", status: "planned", team: "Time MH", desc: "Educação em saúde digital em 30+ países." },
-  { name: "ChoicePay", area: "Pagamentos", audience: "Gestores", status: "planned", team: "Time ChoicePay", desc: "Sistema de pagamentos integrado ao ecossistema." },
+  { name: "Receita Pro", area: "Prescricao digital", audience: "Medicos", status: "integrated", team: "Time Receita Pro", desc: "Prescricao digital integrada ao ecossistema Afya. Integrado v1." },
+  { name: "Marketplace", area: "Marketplace", audience: "Todos", status: "integrated", team: "Time Marketplace", desc: "Marketplace de produtos e servicos Afya. Integrado v1." },
+  { name: "Afya One", area: "Plataforma unificada", audience: "Todos", status: "integrated", team: "Time Afya One", desc: "A plataforma unificada da Afya — principal produto estrategico. Integrado v2." },
+  { name: "Portal Afya", area: "Conteudo medico", audience: "Todos", status: "backlog", team: "Time Portal", desc: "Hub de conteudo e noticias medicas por especialidade." },
+  { name: "Medcel", area: "Residencia medica", audience: "Estudantes", status: "backlog", team: "Time Medcel", desc: "Preparacao para residencia com metodologia PACE." },
+  { name: "WhiteBook", area: "Decisao clinica", audience: "Medicos", status: "backlog", team: "Time WhiteBook", desc: "Solucao #1 para decisoes clinicas baseadas em evidencias." },
+  { name: "iClinic", area: "Gestao clinica", audience: "Medicos", status: "backlog", team: "Time iClinic", desc: "Software de gestao para clinicas e consultorios." },
+  { name: "Afya Papers", area: "Titulos medicos", audience: "Medicos", status: "backlog", team: "Time Papers", desc: "Preparacao para provas de titulos de especialidades." },
+  { name: "Educacao Medica", area: "Pos-graduacao", audience: "Medicos", status: "backlog", team: "Time Edu", desc: "Maior pos-graduacao medica do Brasil (ex-IPEMED)." },
+  { name: "Glic", area: "Saude digital", audience: "Pacientes", status: "backlog", team: "Time Glic", desc: "App para diabetes, hipertensao e obesidade." },
+  { name: "RX PRO", area: "Farmaceutico", audience: "Medicos", status: "backlog", team: "Time RX PRO", desc: "Canal entre laboratorios e medicos, amostras gratis." },
+  { name: "Medical Harbour", area: "Educacao global", audience: "Educadores", status: "backlog", team: "Time MH", desc: "Educacao em saude digital em 30+ paises." },
+  { name: "iClinic Pay", area: "Pagamentos", audience: "Gestores", status: "backlog", team: "Time iClinic Pay", desc: "Sistema de pagamentos integrado ao ecossistema." },
 ];
 
 const STATUS_CONFIG = {
   integrated: { label: "Integrado", bg: "bg-[#10b981]", border: "border-[#10b981]/20", text: "text-white", barWidth: "100%" },
-  integrating: { label: "Em integração", bg: "bg-[#3b82f6]", border: "border-[#3b82f6]/20", text: "text-white", barWidth: "60%" },
+  integrating: { label: "Em integracao", bg: "bg-[#3b82f6]", border: "border-[#3b82f6]/20", text: "text-white", barWidth: "60%" },
   importing: { label: "Importando dados", bg: "bg-[#f59e0b]", border: "border-[#f59e0b]/20", text: "text-white", barWidth: "40%" },
   planned: { label: "Planejado", bg: "bg-[#d4d4d8]", border: "border-[rgba(26,26,26,0.08)]", text: "text-[#69656c]", barWidth: "10%" },
+  backlog: { label: "Backlog", bg: "bg-[#e5e5e5]", border: "border-[rgba(26,26,26,0.06)]", text: "text-[#9ca3af]", barWidth: "2%" },
 };
 
 function IntegrationDiagram() {
@@ -32,16 +35,19 @@ function IntegrationDiagram() {
 
         {/* Products around */}
         {[
-          { x: 80, y: 40, name: "Portal", color: "#10b981", status: "●" },
-          { x: 250, y: 20, name: "Medcel", color: "#10b981", status: "●" },
-          { x: 520, y: 20, name: "Afya One", color: "#3b82f6", status: "◐" },
-          { x: 690, y: 40, name: "WhiteBook", color: "#f59e0b", status: "◐" },
-          { x: 50, y: 200, name: "iClinic", color: "#d4d4d8", status: "○" },
-          { x: 720, y: 200, name: "Papers", color: "#d4d4d8", status: "○" },
-          { x: 80, y: 360, name: "Edu Médica", color: "#d4d4d8", status: "○" },
-          { x: 250, y: 390, name: "Glic", color: "#d4d4d8", status: "○" },
-          { x: 520, y: 390, name: "RX PRO", color: "#d4d4d8", status: "○" },
-          { x: 690, y: 360, name: "ChoicePay", color: "#d4d4d8", status: "○" },
+          { x: 80, y: 20, name: "Receita Pro", color: "#10b981", status: "●" },
+          { x: 250, y: 20, name: "Marketplace", color: "#10b981", status: "●" },
+          { x: 520, y: 20, name: "Afya One", color: "#10b981", status: "●" },
+          { x: 690, y: 40, name: "Portal", color: "#9ca3af", status: "○" },
+          { x: 50, y: 130, name: "Medcel", color: "#9ca3af", status: "○" },
+          { x: 720, y: 130, name: "WhiteBook", color: "#9ca3af", status: "○" },
+          { x: 50, y: 270, name: "iClinic", color: "#9ca3af", status: "○" },
+          { x: 720, y: 270, name: "Papers", color: "#9ca3af", status: "○" },
+          { x: 80, y: 370, name: "Edu Medica", color: "#9ca3af", status: "○" },
+          { x: 250, y: 390, name: "Glic", color: "#9ca3af", status: "○" },
+          { x: 520, y: 390, name: "RX PRO", color: "#9ca3af", status: "○" },
+          { x: 690, y: 370, name: "iClinic Pay", color: "#9ca3af", status: "○" },
+          { x: 385, y: 390, name: "M. Harbour", color: "#9ca3af", status: "○" },
         ].map((p, i) => (
           <g key={i}>
             <line x1={p.x + 40} y1={p.y + 20} x2="400" y2="220" stroke={p.color} strokeWidth="1.5" strokeOpacity="0.2" strokeDasharray={p.status === "●" ? "0" : "4 3"}/>
@@ -92,9 +98,7 @@ export default function Ecosystem() {
           <IntegrationDiagram />
           <div className="flex items-center justify-center gap-6 mt-4 text-[11px] text-[#69656c]">
             <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#10b981]" /> Integrado</span>
-            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#3b82f6]" /> Em integração</span>
-            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#f59e0b]" /> Importando</span>
-            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#d4d4d8]" /> Planejado</span>
+            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#9ca3af]" /> Backlog</span>
           </div>
         </div>
       </section>
@@ -130,7 +134,7 @@ export default function Ecosystem() {
                   </div>
                   {/* Progress bar */}
                   <div className="mt-4 h-1.5 rounded-full bg-[rgba(26,26,26,0.04)] overflow-hidden">
-                    <div className="h-full rounded-full transition-all duration-700" style={{ width: s.barWidth, background: product.status === "planned" ? "#d4d4d8" : product.status === "importing" ? "#f59e0b" : product.status === "integrating" ? "#3b82f6" : "#10b981" }} />
+                    <div className="h-full rounded-full transition-all duration-700" style={{ width: s.barWidth, background: product.status === "backlog" ? "#e5e5e5" : product.status === "planned" ? "#d4d4d8" : product.status === "importing" ? "#f59e0b" : product.status === "integrating" ? "#3b82f6" : "#10b981" }} />
                   </div>
                 </div>
               );

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { ArrowRight, Shield, Users, Layers, Key, BarChart3, CheckCircle2, TrendingUp, Globe, Clock, Circle, Target } from "lucide-react";
 
@@ -41,16 +42,35 @@ const VALUE_PROPS = [
   },
 ];
 
-const PRODUCTS = [
-  { name: "Portal Afya", status: "integrated", area: "Conteúdo" },
-  { name: "Medcel", status: "integrated", area: "Educação" },
+const PRODUCTS_SSO = [
+  { name: "Receita Pro", status: "integrated", area: "Prescricao Digital" },
+  { name: "Marketplace", status: "integrated", area: "Marketplace" },
   { name: "Afya One", status: "integrating", area: "Plataforma" },
-  { name: "WhiteBook", status: "importing", area: "Decisão Clínica" },
-  { name: "iClinic", status: "planned", area: "Gestão Clínica" },
-  { name: "Afya Papers", status: "planned", area: "Títulos" },
-  { name: "Educação Médica", status: "planned", area: "Pós-graduação" },
-  { name: "Glic", status: "planned", area: "Saúde Digital" },
-  { name: "RX PRO", status: "planned", area: "Farmacêutico" },
+  { name: "Portal Afya", status: "backlog", area: "Conteudo" },
+  { name: "Medcel", status: "backlog", area: "Educacao" },
+  { name: "WhiteBook", status: "backlog", area: "Decisao Clinica" },
+  { name: "iClinic", status: "backlog", area: "Gestao Clinica" },
+  { name: "Afya Papers", status: "backlog", area: "Titulos" },
+  { name: "Educacao Medica", status: "backlog", area: "Pos-graduacao" },
+  { name: "Glic", status: "backlog", area: "Saude Digital" },
+  { name: "RX PRO", status: "backlog", area: "Farmaceutico" },
+  { name: "iClinic Pay", status: "backlog", area: "Pagamentos" },
+  { name: "Medical Harbour", status: "backlog", area: "Educacao Global" },
+];
+
+const PRODUCTS_VUC = [
+  { name: "Portal Afya", status: "integrated", area: "Conteudo" },
+  { name: "Medcel", status: "integrated", area: "Educacao" },
+  { name: "Receita Pro", status: "integrated", area: "Prescricao Digital" },
+  { name: "WhiteBook", status: "importing", area: "Decisao Clinica" },
+  { name: "Afya One", status: "planned", area: "Plataforma" },
+  { name: "iClinic", status: "planned", area: "Gestao Clinica" },
+  { name: "Afya Papers", status: "planned", area: "Titulos" },
+  { name: "Educacao Medica", status: "planned", area: "Pos-graduacao" },
+  { name: "Glic", status: "planned", area: "Saude Digital" },
+  { name: "RX PRO", status: "planned", area: "Farmaceutico" },
+  { name: "iClinic Pay", status: "planned", area: "Pagamentos" },
+  { name: "Medical Harbour", status: "planned", area: "Educacao Global" },
 ];
 
 const STATUS_LABEL = {
@@ -58,9 +78,13 @@ const STATUS_LABEL = {
   integrating: { text: "Em integração", bg: "bg-[#3b82f6]/10", color: "text-[#3b82f6]", dot: "bg-[#3b82f6]" },
   importing: { text: "Importando dados", bg: "bg-[#f59e0b]/10", color: "text-[#f59e0b]", dot: "bg-[#f59e0b]" },
   planned: { text: "Planejado", bg: "bg-[rgba(26,26,26,0.05)]", color: "text-[#69656c]", dot: "bg-[#69656c]" },
+  backlog: { text: "Backlog", bg: "bg-[rgba(26,26,26,0.03)]", color: "text-[#9ca3af]", dot: "bg-[#9ca3af]" },
 };
 
 export default function UserHome() {
+  const [ecoTab, setEcoTab] = useState("sso");
+  const activeProducts = ecoTab === "sso" ? PRODUCTS_SSO : PRODUCTS_VUC;
+
   return (
     <div>
       {/* Hero */}
@@ -180,18 +204,38 @@ export default function UserHome() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
           <div>
             <h2 className="text-3xl font-bold text-[#1a1a1a] mb-1">Status do Ecossistema</h2>
-            <p className="text-[#69656c] text-sm">Progresso de integração de cada produto com o SSO.</p>
+            <p className="text-[#69656c] text-sm">Progresso de cada produto no ecossistema Afya.</p>
           </div>
           <NavLink to="/user/ecosystem" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#ce0058] hover:underline">
             Ver detalhes <ArrowRight className="w-3.5 h-3.5" />
           </NavLink>
         </div>
 
+        {/* Tabs */}
+        <div className="flex gap-2 mb-4">
+          {[
+            { key: "sso", label: "Integracao SSO" },
+            { key: "vuc", label: "Import de Usuarios VUC" },
+          ].map(tab => (
+            <button
+              key={tab.key}
+              onClick={() => setEcoTab(tab.key)}
+              className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${
+                ecoTab === tab.key
+                  ? "bg-[#ce0058] text-white shadow-lg shadow-[#ce0058]/20"
+                  : "bg-[rgba(26,26,26,0.04)] text-[#69656c] hover:bg-[rgba(26,26,26,0.08)]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
         <div className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] overflow-hidden">
-          {PRODUCTS.map((p, i) => {
+          {activeProducts.map((p, i) => {
             const s = STATUS_LABEL[p.status];
             return (
-              <div key={p.name} className={`flex items-center justify-between px-6 py-4 ${i < PRODUCTS.length - 1 ? "border-b border-[rgba(26,26,26,0.04)]" : ""} hover:bg-[rgba(26,26,26,0.01)] transition-colors`}>
+              <div key={p.name} className={`flex items-center justify-between px-6 py-4 ${i < activeProducts.length - 1 ? "border-b border-[rgba(26,26,26,0.04)]" : ""} hover:bg-[rgba(26,26,26,0.01)] transition-colors`}>
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#f5f5f5] to-[#ebebeb] flex items-center justify-center border border-[rgba(26,26,26,0.04)]">
                     <span className="text-sm font-bold text-[#49494d]">{p.name.charAt(0)}</span>
