@@ -227,9 +227,9 @@ export default function UserHome() {
           <div className="space-y-4">
             {[
               { q: "Q1 2026", title: "Base & Núcleo", items: ["SSO OIDC + PKCE", "Cadastro Único v1", "Migração Portal Afya + Medcel", "Console Admin"], status: "done" },
-              { q: "Q2 2026", title: "Expansão & Console Admin", items: ["Afya One", "WhiteBook", "Console Admin (Product Center)", "Login Social (Google)", "Cadastro modular", "Integração AfyaOne APP"], status: "current" },
-              { q: "Q3 2026", title: "Escala do Ecossistema", items: ["iClinic", "WhiteBook", "RX Pro", "Receita Pro", "Onboarding self-service", "Sinc. Salesforce", "ENTRAID Microsoft"], status: "planned" },
-              { q: "Q4 2026", title: "Cobertura Total", items: ["Educação Médica", "Pós-graduação", "SSO Federado", "LGPD Avançado"], status: "planned" },
+              { q: "Q2 2026", title: "Dívidas Críticas & Cadastro", items: ["Import VUC", "Validação CRM", "Social Login (Google)", "OTP SMS", "Receita Pro v2", "Jornadas múltiplas"], status: "current" },
+              { q: "Q3 2026", title: "Portal de Contas & Widgets", items: ["Portal de contas", "Biometria", "Widget entre produtos", "Widget perfil"], status: "planned" },
+              { q: "Q4 2026", title: "Escala & Corporativo", items: ["Educação Médica", "Pós-graduação", "SSO Federado", "LGPD Avançado", "ENTRAID"], status: "planned" },
             ].map(phase => (
               <div key={phase.q} className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-5 flex flex-col sm:flex-row sm:items-start gap-4 hover:shadow-lg hover:shadow-black/5 transition-all duration-300">
                 <div className="flex items-center gap-2.5 sm:w-40 flex-shrink-0">

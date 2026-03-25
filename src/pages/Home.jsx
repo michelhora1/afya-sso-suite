@@ -375,9 +375,9 @@ export default function Home() {
         <div className="space-y-3">
           {[
             { q: "Q1 2026", title: "Base & Núcleo", items: ["OIDC Core + PKCE", "Cadastro Único v1", "Motor de Migração", "Trilha de Auditoria", "Console Admin 39pg"], status: "done" },
-            { q: "Q2 2026", title: "Expansão", items: ["Afya One", "WhiteBook", "Console Admin (Product Center)", "Login Social (Google)", "Cadastro modular", "AfyaOne APP"], status: "current" },
-            { q: "Q3 2026", title: "Escala", items: ["iClinic", "RX Pro", "Receita Pro", "Onboarding self-service", "Sinc. Salesforce", "ENTRAID"], status: "planned" },
-            { q: "Q4 2026", title: "Corporativo", items: ["Educação Médica", "Pós-grad", "SSO Federado", "LGPD Avançado"], status: "planned" },
+            { q: "Q2 2026", title: "Dívidas & Cadastro", items: ["Import VUC", "Validação CRM", "Social Login (Google)", "OTP SMS", "Receita Pro v2", "Jornadas múltiplas", "Janela integração"], status: "current" },
+            { q: "Q3 2026", title: "Contas & Widgets", items: ["Portal de contas", "Biometria", "Widget entre produtos", "Widget perfil"], status: "planned" },
+            { q: "Q4 2026", title: "Escala & Corporativo", items: ["Educação Médica", "Pós-grad", "SSO Federado", "LGPD Avançado", "ENTRAID"], status: "planned" },
           ].map(phase => (
             <div key={phase.q} className="bento-card p-4 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6">
               <div className="flex items-center gap-2 sm:w-36 flex-shrink-0">
