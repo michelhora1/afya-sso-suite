@@ -120,7 +120,7 @@ function EndpointRow({ ep }) {
           <p className="text-xs text-slate-400">{ep.desc}</p>
           {ep.request && (
             <div>
-              <span className="text-[10px] font-semibold text-slate-500 uppercase">Request Body</span>
+              <span className="text-[10px] font-semibold text-slate-500 uppercase">Corpo da Requisicao</span>
               <SyntaxHighlighter language="json" style={nightOwl} customStyle={{ margin: 0, padding: "10px", background: "rgba(15,23,42,0.5)", borderRadius: "8px", fontSize: "11px", border: "1px solid rgba(51,65,85,0.3)" }}>
                 {ep.request}
               </SyntaxHighlighter>
@@ -128,7 +128,7 @@ function EndpointRow({ ep }) {
           )}
           {ep.response && (
             <div>
-              <span className="text-[10px] font-semibold text-slate-500 uppercase">Response</span>
+              <span className="text-[10px] font-semibold text-slate-500 uppercase">Resposta</span>
               <SyntaxHighlighter language="json" style={nightOwl} customStyle={{ margin: 0, padding: "10px", background: "rgba(15,23,42,0.5)", borderRadius: "8px", fontSize: "11px", border: "1px solid rgba(51,65,85,0.3)" }}>
                 {ep.response}
               </SyntaxHighlighter>
@@ -248,11 +248,11 @@ export default function ApiReference() {
             </thead>
             <tbody>
               {[
-                { code: "400", label: "Bad Request", action: "Verifique o corpo da requisição e parâmetros obrigatórios" },
-                { code: "401", label: "Unauthorized", action: "Token expirado ou inválido — faça refresh ou re-login" },
-                { code: "403", label: "Forbidden", action: "Sem permissão para esta operação — verifique scopes/roles" },
-                { code: "404", label: "Not Found", action: "Recurso não existe — verifique o ID ou path" },
-                { code: "409", label: "Conflict", action: "Email/CPF já registrado — trate RegistrationConflictErrorDto" },
+                { code: "400", label: "Requisicao Invalida", action: "Verifique o corpo da requisição e parâmetros obrigatórios" },
+                { code: "401", label: "Nao Autorizado", action: "Token expirado ou inválido — faça refresh ou re-login" },
+                { code: "403", label: "Sem Permissao", action: "Sem permissão para esta operação — verifique scopes/roles" },
+                { code: "404", label: "Nao Encontrado", action: "Recurso não existe — verifique o ID ou path" },
+                { code: "409", label: "Conflito", action: "Email/CPF já registrado — trate RegistrationConflictErrorDto" },
                 { code: "429", label: "Too Many Requests", action: "Rate limit atingido (5/min login, 100/min global) — aguarde" },
               ].map(err => (
                 <tr key={err.code} className="border-b border-white/[0.03] table-row">

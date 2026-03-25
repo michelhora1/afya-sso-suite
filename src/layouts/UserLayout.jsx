@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { to: "/user/cadastro-unico", label: "Cadastro Único" },
   { to: "/user/ecosystem", label: "Ecossistema" },
   { to: "/user/architecture", label: "Arquitetura" },
+  { to: "/user/roadmap", label: "Roadmap" },
 ];
 
 export default function UserLayout({ children }) {
@@ -28,9 +29,7 @@ export default function UserLayout({ children }) {
               <Menu className="w-5 h-5 text-[#1a1a1a]" />
             </button>
             <NavLink to="/user" className="flex items-center gap-2">
-              <svg width="60" height="22" viewBox="0 0 60 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <text x="0" y="19" fontFamily="Georgia, serif" fontWeight="400" fontStyle="italic" fontSize="24" fill="#ce0058">Afya</text>
-              </svg>
+              <img src="/logo-afya.svg" alt="Afya" className="h-6" />
               <div className="hidden sm:flex items-center gap-1.5 ml-2 pl-3 border-l border-[rgba(26,26,26,0.12)]">
                 <span className="text-[11px] font-bold text-[#49494d] tracking-wider uppercase">SSO & Cadastro Único</span>
               </div>
@@ -63,7 +62,7 @@ export default function UserLayout({ children }) {
               to="/"
               className="flex items-center gap-1.5 px-4 py-2 rounded-full text-[12px] font-bold text-[#69656c] hover:text-[#ce0058] border border-[rgba(26,26,26,0.1)] hover:border-[#ce0058]/30 transition-all"
             >
-              Portal Dev
+              Portal Tecnico
               <ArrowRight className="w-3 h-3" />
             </NavLink>
           </div>
@@ -99,7 +98,7 @@ export default function UserLayout({ children }) {
             </div>
             <div className="p-4 border-t border-[rgba(26,26,26,0.06)]">
               <NavLink to="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 py-3 px-4 rounded-2xl text-sm font-semibold text-[#69656c] hover:bg-gray-50">
-                Portal Desenvolvedor <ArrowRight className="w-3.5 h-3.5" />
+                Portal Tecnico <ArrowRight className="w-3.5 h-3.5" />
               </NavLink>
             </div>
           </nav>
@@ -113,7 +112,7 @@ export default function UserLayout({ children }) {
       <footer className="border-t border-[rgba(26,26,26,0.06)] mt-20">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <svg width="40" height="16" viewBox="0 0 40 16" fill="none"><text x="0" y="14" fontFamily="Georgia,serif" fontStyle="italic" fontSize="18" fill="#ce0058">Afya</text></svg>
+            <img src="/logo-afya.svg" alt="Afya" className="h-4" />
             <span className="text-[11px] text-[#69656c]">© 2026 Afya Educacional. Todos os direitos reservados.</span>
           </div>
           <div className="text-[10px] text-[#69656c]/60">

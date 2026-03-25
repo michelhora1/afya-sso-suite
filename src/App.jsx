@@ -13,6 +13,7 @@ const Team = lazy(() => import("./pages/Team"));
 const Faq = lazy(() => import("./pages/Faq"));
 const Changelog = lazy(() => import("./pages/Changelog"));
 const ActionPlan = lazy(() => import("./pages/ActionPlan"));
+const Roadmap = lazy(() => import("./pages/Roadmap"));
 
 /* ── Executive / User-facing Pages ─────────────────────────── */
 const UserHome = lazy(() => import("./pages/user/UserHome"));
@@ -20,6 +21,8 @@ const LoginJourney = lazy(() => import("./pages/user/LoginJourney"));
 const CadastroUnico = lazy(() => import("./pages/user/CadastroUnico"));
 const Ecosystem = lazy(() => import("./pages/user/Ecosystem"));
 const UserArchitecture = lazy(() => import("./pages/user/UserArchitecture"));
+const UserRoadmap = lazy(() => import("./pages/user/UserRoadmap"));
+const UserTeam = lazy(() => import("./pages/user/UserTeam"));
 
 function DocsLoader() {
   return (
@@ -56,6 +59,7 @@ export default function App() {
               <Route path="/cadastro-unico" element={<CadastroUnico />} />
               <Route path="/ecosystem" element={<Ecosystem />} />
               <Route path="/architecture" element={<UserArchitecture />} />
+              <Route path="/roadmap" element={<UserRoadmap />} />
             </Routes>
           </Suspense>
         </UserLayout>
@@ -75,6 +79,7 @@ export default function App() {
               <Route path="/faq" element={<Faq />} />
               <Route path="/changelog" element={<Changelog />} />
               <Route path="/action-plan" element={<ActionPlan />} />
+              <Route path="/roadmap" element={<Roadmap />} />
             </Routes>
           </Suspense>
         </DocsLayout>

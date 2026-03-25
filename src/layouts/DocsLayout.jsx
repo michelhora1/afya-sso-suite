@@ -3,7 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import {
   Home, Network, Rocket, Code2, LayoutGrid, Users, HelpCircle,
   FileText, ClipboardCheck, Menu, X, ChevronRight, Search,
-  ExternalLink, Sparkles
+  ExternalLink, Sparkles, Target
 } from "lucide-react";
 
 const NAV = [
@@ -15,6 +15,7 @@ const NAV = [
   { to: "/team", icon: Users, label: "Time e Contato", badge: null },
   { to: "/faq", icon: HelpCircle, label: "FAQ Técnico", badge: null },
   { to: "/changelog", icon: FileText, label: "Changelog", badge: null },
+  { to: "/roadmap", icon: Target, label: "Roadmap", badge: "novo" },
   { to: "/action-plan", icon: ClipboardCheck, label: "Plano de Ação", badge: null },
 ];
 
@@ -46,15 +47,15 @@ export default function DocsLayout({ children }) {
         {/* Logo */}
         <div className="flex items-center justify-between px-5 py-5 border-b border-white/[0.06]">
           <NavLink to="/" className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/20">
-              <Sparkles className="w-4 h-4 text-white" />
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/20 overflow-hidden p-1">
+              <img src="/icon.png" alt="Afya" className="w-full h-full object-contain brightness-0 invert" />
             </div>
             <div>
               <span className="font-bold text-sm tracking-tight">
                 AFYA <span className="text-blue-400">SSO</span>
               </span>
               <span className="block text-[10px] text-slate-500 font-medium tracking-wider uppercase">
-                Developer Portal
+                Portal do Desenvolvedor
               </span>
             </div>
           </NavLink>
@@ -110,7 +111,14 @@ export default function DocsLayout({ children }) {
         </nav>
 
         {/* Bottom */}
-        <div className="px-4 py-4 border-t border-white/[0.06]">
+        <div className="px-4 py-4 border-t border-white/[0.06] space-y-3">
+          <NavLink
+            to="/user"
+            className="flex items-center justify-center gap-2 w-full px-3 py-2.5 rounded-xl bg-gradient-to-r from-blue-600/10 to-cyan-600/10 border border-blue-500/20 text-xs font-semibold text-blue-300 hover:text-blue-200 hover:border-blue-500/30 transition-all"
+          >
+            <Users className="w-3.5 h-3.5" />
+            Ir para Visao Executiva
+          </NavLink>
           <div className="glass rounded-xl p-3.5">
             <div className="flex items-center gap-2 mb-2">
               <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -120,7 +128,7 @@ export default function DocsLayout({ children }) {
               SSO v1.0.0 · BLH v1.0.0
             </p>
             <p className="text-[11px] text-slate-500">
-              Última atualização: Mar 2026
+              Ultima atualizacao: Mar 2026
             </p>
           </div>
         </div>
@@ -147,6 +155,13 @@ export default function DocsLayout({ children }) {
           </div>
 
           <div className="flex items-center gap-2">
+            <NavLink
+              to="/user"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-blue-300 glass glass-hover transition-all"
+            >
+              <Users className="w-3 h-3" />
+              Visao Executiva
+            </NavLink>
             <a
               href="https://identity-api.develop.afya.systems/docs"
               target="_blank"

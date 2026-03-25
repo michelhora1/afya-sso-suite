@@ -71,7 +71,7 @@ function ArchitectureDiagram() {
 
         {/* External */}
         <rect x="200" y="510" width="140" height="36" rx="18" fill="#f59e0b" fillOpacity="0.04" stroke="#f59e0b" strokeWidth="1" strokeOpacity="0.15" strokeDasharray="4 3"/>
-        <text x="270" y="532" textAnchor="middle" fill="#f59e0b" fontSize="9" fontWeight="600">VOOC (MDM)</text>
+        <text x="270" y="532" textAnchor="middle" fill="#f59e0b" fontSize="9" fontWeight="600">VUC (MDM)</text>
 
         <rect x="380" y="510" width="120" height="36" rx="18" fill="#8b5cf6" fillOpacity="0.04" stroke="#8b5cf6" strokeWidth="1" strokeOpacity="0.15" strokeDasharray="4 3"/>
         <text x="440" y="532" textAnchor="middle" fill="#8b5cf6" fontSize="9" fontWeight="600">Salesforce</text>
@@ -144,7 +144,7 @@ export default function UserArchitecture() {
           {[
             {
               quarter: "Q1 2026", status: "done", title: "Fundação",
-              items: ["OIDC Core + PKCE", "Cadastro Único v1 + Afya ID", "Migration Engine (Portal + MediCell)", "Console Admin (Nexus) com 39 features", "Widget embarcável", "Audit Trail + S3 export"],
+              items: ["OIDC Core + PKCE", "Cadastro Único v1 + Afya ID", "Migration Engine (Portal + Medcel)", "Console Admin (Nexus) com 39 features", "Widget embarcável", "Audit Trail + S3 export"],
             },
             {
               quarter: "Q2 2026", status: "current", title: "Expansão",

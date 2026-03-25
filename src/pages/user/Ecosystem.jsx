@@ -53,7 +53,7 @@ function IntegrationDiagram() {
 
         {/* External systems */}
         <rect x="330" y="5" width="140" height="30" rx="15" fill="#f59e0b" fillOpacity="0.06" stroke="#f59e0b" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="4 3"/>
-        <text x="400" y="24" textAnchor="middle" fill="#f59e0b" fontSize="9" fontWeight="600">VOOC (Golden Copy)</text>
+        <text x="400" y="24" textAnchor="middle" fill="#f59e0b" fontSize="9" fontWeight="600">VUC (Golden Copy)</text>
         <line x1="400" y1="35" x2="400" y2="180" stroke="#f59e0b" strokeWidth="1" strokeOpacity="0.15" strokeDasharray="4 3"/>
 
         <rect x="310" y="405" width="180" height="30" rx="15" fill="#8b5cf6" fillOpacity="0.06" stroke="#8b5cf6" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="4 3"/>

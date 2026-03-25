@@ -6,7 +6,7 @@ const TABS = [
   { id: "auth-flow", label: "Fluxo de Auth", icon: Shield },
   { id: "registration", label: "Registro", icon: GitBranch },
   { id: "data-model", label: "Modelo de Dados", icon: Database },
-  { id: "stack", label: "Tech Stack", icon: Server },
+  { id: "stack", label: "Stack Tecnologica", icon: Server },
 ];
 
 /* ── SVG Architecture Diagram ─────────────────────────────── */
@@ -110,7 +110,7 @@ function OverviewDiagram() {
         {/* ── External Systems ── */}
         <g className="diagram-node cursor-pointer">
           <rect x="160" y="555" width="180" height="44" rx="10" fill="rgba(245,158,11,0.05)" stroke="#f59e0b" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="4 3"/>
-          <text x="250" y="577" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="600">VOOC (MDM)</text>
+          <text x="250" y="577" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="600">VUC (MDM)</text>
           <text x="250" y="591" textAnchor="middle" fill="#64748b" fontSize="9">Golden Copy · Match/Merge</text>
         </g>
         <g className="diagram-node cursor-pointer">
@@ -276,36 +276,36 @@ function DataModelDiagram() {
 function TechStackSection() {
   const stacks = [
     { category: "Frontend SSO", items: [
-      { name: "React 19", detail: "UI Framework" },
-      { name: "TypeScript", detail: "Type Safety" },
-      { name: "Vite 7", detail: "Build Tool" },
-      { name: "Chakra UI 3", detail: "Components" },
-      { name: "Zustand 5", detail: "State Management" },
-      { name: "Framer Motion", detail: "Animations" },
+      { name: "React 19", detail: "Framework de UI" },
+      { name: "TypeScript", detail: "Tipagem" },
+      { name: "Vite 7", detail: "Ferramenta de Build" },
+      { name: "Chakra UI 3", detail: "Componentes" },
+      { name: "Zustand 5", detail: "Gerenciamento de Estado" },
+      { name: "Framer Motion", detail: "Animacoes" },
     ]},
     { category: "Backend (BLH)", items: [
-      { name: "NestJS", detail: "API Framework" },
+      { name: "NestJS", detail: "Framework de API" },
       { name: "Prisma", detail: "ORM" },
-      { name: "PostgreSQL", detail: "Database" },
-      { name: "Redis", detail: "Cache / Sessions" },
-      { name: "Logto", detail: "Identity Provider" },
-      { name: "OpenTelemetry", detail: "Observability" },
+      { name: "PostgreSQL", detail: "Banco de Dados" },
+      { name: "Redis", detail: "Cache / Sessoes" },
+      { name: "Logto", detail: "Provedor de Identidade" },
+      { name: "OpenTelemetry", detail: "Observabilidade" },
     ]},
     { category: "Infraestrutura", items: [
-      { name: "AWS S3", detail: "File Storage" },
-      { name: "AWS SES", detail: "Email Service" },
-      { name: "AWS SNS", detail: "SMS Service" },
-      { name: "Docker", detail: "Containerization" },
-      { name: "nginx", detail: "Reverse Proxy" },
+      { name: "AWS S3", detail: "Armazenamento" },
+      { name: "AWS SES", detail: "Servico de Email" },
+      { name: "AWS SNS", detail: "Servico de SMS" },
+      { name: "Docker", detail: "Containerizacao" },
+      { name: "nginx", detail: "Proxy Reverso" },
       { name: "GitHub Actions", detail: "CI/CD" },
     ]},
     { category: "Console Admin", items: [
-      { name: "React 18", detail: "UI Framework" },
-      { name: "Radix UI", detail: "Primitives" },
-      { name: "TanStack Query", detail: "Server State" },
-      { name: "React Hook Form", detail: "Forms" },
-      { name: "Zod", detail: "Validation" },
-      { name: "Recharts", detail: "Charts" },
+      { name: "React 18", detail: "Framework de UI" },
+      { name: "Radix UI", detail: "Primitivos" },
+      { name: "TanStack Query", detail: "Estado do Servidor" },
+      { name: "React Hook Form", detail: "Formularios" },
+      { name: "Zod", detail: "Validacao" },
+      { name: "Recharts", detail: "Graficos" },
     ]},
   ];
 
@@ -377,7 +377,7 @@ export default function Architecture() {
               </div>
               <div className="bento-card p-4">
                 <h4 className="text-sm font-semibold text-amber-400 mb-2">Sistemas Externos</h4>
-                <p className="text-xs text-slate-400">VOOC para golden copy, Salesforce para CRM, Braze/CDP para marketing automation.</p>
+                <p className="text-xs text-slate-400">VUC para golden copy, Salesforce para CRM, Braze/CDP para marketing automation.</p>
               </div>
             </div>
           </div>

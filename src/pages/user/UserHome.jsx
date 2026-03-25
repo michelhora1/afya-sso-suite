@@ -1,23 +1,23 @@
 import { NavLink } from "react-router-dom";
-import { ArrowRight, Shield, Users, Layers, Key, BarChart3, CheckCircle2, TrendingUp, Globe } from "lucide-react";
+import { ArrowRight, Shield, Users, Layers, Key, BarChart3, CheckCircle2, TrendingUp, Globe, Clock, Circle, Target } from "lucide-react";
 
 const STATS = [
-  { value: "2M+", label: "Usuários no Cadastro Único", color: "#ce0058" },
-  { value: "11", label: "Produtos no ecossistema Afya", color: "#1a1a1a" },
-  { value: "99.9%", label: "Uptime SLA target", color: "#10b981" },
-  { value: "70%", label: "Redução em chamados de senha", color: "#ce0058" },
+  { value: "2M+", label: "Meta usuários no Cadastro Único", color: "#ce0058" },
+  { value: "Todos", label: "Produtos no ecossistema Afya", color: "#1a1a1a" },
+  { value: "99.9%", label: "Meta de disponibilidade SLA", color: "#10b981" },
+  { value: "Aumentar", label: "Aderência de clientes para todos os produtos", color: "#ce0058" },
 ];
 
 const VALUE_PROPS = [
   {
     icon: Key,
     title: "Um login, todos os produtos",
-    desc: "O profissional de saúde faz login uma única vez e acessa WhiteBook, iClinic, Medcel e todos os produtos Afya sem re-autenticação.",
+    desc: "Faça login uma única vez e acesse todos os produtos com seu Afya ID. Produto precisa sim de re-autenticação.",
   },
   {
     icon: Users,
-    title: "Identidade unificada (Afya ID)",
-    desc: "Cada pessoa tem um Afya ID — identificador único que agrega todos os emails, CPFs e registros. Acabam os cadastros duplicados.",
+    title: "Você, único! (Afya ID)",
+    desc: "Chega de sofrer com dezenas de formas de acesso. Um acesso, total controle sobre seus dados em todo ecossistema Afya.",
   },
   {
     icon: Shield,
@@ -211,6 +211,119 @@ export default function UserHome() {
         </div>
       </section>
 
+      {/* Roadmap Resumido */}
+      <section className="bg-[#fafafa]">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-20">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+            <div>
+              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-1">Roadmap</h2>
+              <p className="text-[#69656c] text-sm">Evolução planejada do SSO & Cadastro Único.</p>
+            </div>
+            <NavLink to="/user/roadmap" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#ce0058] hover:underline">
+              Ver roadmap completo <ArrowRight className="w-3.5 h-3.5" />
+            </NavLink>
+          </div>
+
+          <div className="space-y-4">
+            {[
+              { q: "Q1 2026", title: "Base & Núcleo", items: ["SSO OIDC + PKCE", "Cadastro Único v1", "Migração Portal Afya + Medcel", "Console Admin"], status: "done" },
+              { q: "Q2 2026", title: "Expansão & Console Admin", items: ["Afya One", "WhiteBook", "Console Admin (Product Center)", "Login Social (Google)", "Cadastro modular", "Integração AfyaOne APP"], status: "current" },
+              { q: "Q3 2026", title: "Escala do Ecossistema", items: ["iClinic", "WhiteBook", "RX Pro", "Receita Pro", "Onboarding self-service", "Sinc. Salesforce", "ENTRAID Microsoft"], status: "planned" },
+              { q: "Q4 2026", title: "Cobertura Total", items: ["Educação Médica", "Pós-graduação", "SSO Federado", "LGPD Avançado"], status: "planned" },
+            ].map(phase => (
+              <div key={phase.q} className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-5 flex flex-col sm:flex-row sm:items-start gap-4 hover:shadow-lg hover:shadow-black/5 transition-all duration-300">
+                <div className="flex items-center gap-2.5 sm:w-40 flex-shrink-0">
+                  <div className={`w-2.5 h-2.5 rounded-full ${
+                    phase.status === "done" ? "bg-[#10b981]" :
+                    phase.status === "current" ? "bg-[#3b82f6] animate-pulse" : "bg-[#69656c]"
+                  }`} />
+                  <div>
+                    <span className={`text-sm font-bold ${
+                      phase.status === "done" ? "text-[#10b981]" :
+                      phase.status === "current" ? "text-[#3b82f6]" : "text-[#69656c]"
+                    }`}>{phase.q}</span>
+                    <p className="text-[11px] text-[#69656c]">{phase.title}</p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {phase.items.map(item => (
+                    <span key={item} className={`px-3 py-1 rounded-full text-xs font-medium ${
+                      phase.status === "done" ? "bg-[#10b981]/10 text-[#10b981]" :
+                      phase.status === "current" ? "bg-[#3b82f6]/10 text-[#3b82f6]" : "bg-[rgba(26,26,26,0.04)] text-[#69656c]"
+                    }`}>{item}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Time */}
+      <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">
+        <h2 className="text-3xl font-bold text-[#1a1a1a] mb-2">Nosso Time</h2>
+        <p className="text-[#69656c] text-sm mb-8">As pessoas por trás do SSO & Cadastro Único.</p>
+
+        {/* Liderança */}
+        <div className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-6 mb-4 hover:shadow-lg hover:shadow-black/5 transition-all">
+          <div className="flex items-center gap-5">
+            <img src="/Members/cristina.jpg" alt="Cristina Beltrame" className="w-14 h-14 rounded-2xl object-cover border border-[rgba(26,26,26,0.08)]" />
+            <div>
+              <h3 className="text-base font-bold text-[#1a1a1a]">Cristina Beltrame</h3>
+              <p className="text-sm font-semibold text-[#ce0058]">Gerente Sênior — Foundation</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-4 mb-6">
+          {[
+            { name: "Guilherme Garcia", role: "Gerente de SSO e Cadastro Único", photo: "/Members/WhatsApp Image 2026-02-23 at 10.25.46.jpeg", avatar: "GG", color: "#8b5cf6" },
+            { name: "Pedro Augusto", role: "Gerente de Produto Foundation", photo: "/Members/Pedro.png", avatar: "PA", color: "#8b5cf6" },
+          ].map(p => (
+            <div key={p.name} className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-5 hover:shadow-lg hover:shadow-black/5 transition-all">
+              <div className="flex items-center gap-4">
+                {p.photo ? (
+                  <img src={p.photo} alt={p.name} className="w-12 h-12 rounded-2xl object-cover border border-[rgba(26,26,26,0.08)]" />
+                ) : (
+                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-sm font-bold text-white" style={{ background: `linear-gradient(135deg, ${p.color}, ${p.color}aa)` }}>{p.avatar}</div>
+                )}
+                <div>
+                  <h3 className="text-sm font-bold text-[#1a1a1a]">{p.name}</h3>
+                  <p className="text-xs font-medium" style={{ color: p.color }}>{p.role}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Engenharia + QA */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          {[
+            { name: "Athos Souza", role: "Dev Sênior Fullstack", photo: "/Members/athos.jpg", avatar: "AS", color: "#3b82f6" },
+            { name: "Matheus Silva", role: "Dev Sênior Backend", photo: "/Members/matheus.jpg", avatar: "MS", color: "#3b82f6" },
+            { name: "Alesson Bezerra", role: "Dev Sênior Backend", photo: "/Members/alesson.jpg", avatar: "AB", color: "#3b82f6" },
+            { name: "José Stênio", role: "Dev Sênior Frontend", photo: "/Members/jose.png", avatar: "JS", color: "#3b82f6" },
+            { name: "Michel Horas", role: "Dev Sênior Frontend", photo: "/Members/Michel.png", avatar: "MH", color: "#3b82f6" },
+            { name: "Kauê Bariani", role: "QA Sênior", photo: "/Members/kaue.jpg", avatar: "KB", color: "#10b981" },
+            { name: "Marcos Cruz", role: "QA Sênior", photo: "/Members/marcos.jpg", avatar: "MC", color: "#10b981" },
+          ].map(p => (
+            <div key={p.name} className="bg-white rounded-2xl border border-[rgba(26,26,26,0.06)] p-4 hover:shadow-md transition-all">
+              <div className="flex items-center gap-3">
+                {p.photo ? (
+                  <img src={p.photo} alt={p.name} className="w-10 h-10 rounded-xl object-cover border border-[rgba(26,26,26,0.06)]" />
+                ) : (
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xs font-bold text-white" style={{ background: `linear-gradient(135deg, ${p.color}, ${p.color}aa)` }}>{p.avatar}</div>
+                )}
+                <div className="min-w-0">
+                  <h3 className="text-xs font-bold text-[#1a1a1a] truncate">{p.name}</h3>
+                  <p className="text-[10px] font-medium truncate" style={{ color: p.color }}>{p.role}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Quick Navigation */}
       <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 pb-20">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -218,7 +331,8 @@ export default function UserHome() {
             { to: "/user/login-journey", label: "Jornada de Login", desc: "Fluxo completo de autenticação passo a passo", icon: "🔑" },
             { to: "/user/cadastro-unico", label: "Cadastro Único", desc: "Como funciona a resolução de identidade", icon: "👤" },
             { to: "/user/ecosystem", label: "Ecossistema", desc: "Integração com todos os times e produtos", icon: "🌐" },
-            { to: "/user/architecture", label: "Arquitetura", desc: "Visão técnica de alto nível e roadmap", icon: "🏛️" },
+            { to: "/user/architecture", label: "Arquitetura", desc: "Visão técnica de alto nível", icon: "🏛️" },
+            { to: "/user/roadmap", label: "Roadmap", desc: "Evolução planejada do SSO & Cadastro Único", icon: "🎯" },
           ].map(card => (
             <NavLink
               key={card.to}

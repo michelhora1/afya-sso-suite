@@ -246,9 +246,9 @@ export default function CadastroUnico() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
           {[
             { source: "Portal Afya", status: "Importado", color: "#10b981", icon: "✅" },
-            { source: "MediCell", status: "Importado", color: "#10b981", icon: "✅" },
+            { source: "Medcel", status: "Importado", color: "#10b981", icon: "✅" },
             { source: "WhiteBook", status: "Em importação", color: "#f59e0b", icon: "⏳" },
-            { source: "VOOC (MDM)", status: "Golden Copy", color: "#8b5cf6", icon: "🏆" },
+            { source: "VUC (MDM)", status: "Golden Copy", color: "#8b5cf6", icon: "🏆" },
           ].map(s => (
             <div key={s.source} className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-5 text-center">
               <span className="text-xl mb-2 block">{s.icon}</span>

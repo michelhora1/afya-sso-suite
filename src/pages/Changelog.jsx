@@ -16,7 +16,7 @@ const RELEASES = [
       { type: "feature", text: "Sistema de Audit Trail persistente com export S3" },
       { type: "feature", text: "Otimização de connection pooling PostgreSQL/Redis" },
       { type: "feature", text: "Multi-channel OTP (email, SMS, chamada telefônica)" },
-      { type: "feature", text: "Importação de bases Portal Afya e MediCell concluída" },
+      { type: "feature", text: "Importação de bases Portal Afya e Medcel concluída" },
       { type: "improvement", text: "Rate limiting configurável (100 req/min global, 5/min login)" },
       { type: "improvement", text: "JWKS endpoint público para validação de tokens" },
       { type: "improvement", text: "Branding customizável por aplicação (cores, logo, favicon, carousel)" },
@@ -50,14 +50,14 @@ const RELEASES = [
 ];
 
 const TYPE_STYLES = {
-  feature: { icon: Sparkles, label: "Feature", bg: "bg-blue-500/10", text: "text-blue-400", dot: "bg-blue-400" },
+  feature: { icon: Sparkles, label: "Novidade", bg: "bg-blue-500/10", text: "text-blue-400", dot: "bg-blue-400" },
   improvement: { icon: Wrench, label: "Melhoria", bg: "bg-emerald-500/10", text: "text-emerald-400", dot: "bg-emerald-400" },
-  fix: { icon: Bug, label: "Fix", bg: "bg-amber-500/10", text: "text-amber-400", dot: "bg-amber-400" },
-  breaking: { icon: AlertTriangle, label: "Breaking", bg: "bg-red-500/10", text: "text-red-400", dot: "bg-red-400" },
+  fix: { icon: Bug, label: "Correcao", bg: "bg-amber-500/10", text: "text-amber-400", dot: "bg-amber-400" },
+  breaking: { icon: AlertTriangle, label: "Mudanca Incompativel", bg: "bg-red-500/10", text: "text-red-400", dot: "bg-red-400" },
 };
 
 const STATUS_STYLES = {
-  stable: { label: "Stable", bg: "bg-emerald-500/10", text: "text-emerald-400", dot: "bg-emerald-400" },
+  stable: { label: "Estavel", bg: "bg-emerald-500/10", text: "text-emerald-400", dot: "bg-emerald-400" },
   upcoming: { label: "Em breve", bg: "bg-blue-500/10", text: "text-blue-400", dot: "bg-blue-400 animate-pulse" },
   planned: { label: "Planejado", bg: "bg-slate-500/10", text: "text-slate-400", dot: "bg-slate-500" },
 };

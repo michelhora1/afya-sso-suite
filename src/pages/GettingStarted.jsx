@@ -92,9 +92,9 @@ AFYA_SSO_LOGOUT_URI=http://localhost:3000
 # OIDC Config: \${AFYA_SSO_ISSUER}/.well-known/openid-configuration`} />
         <div className="grid sm:grid-cols-3 gap-2">
           {[
-            { env: "Development", url: "identity-api.develop.afya.systems", status: "active" },
-            { env: "Staging", url: "identity-api.staging.afya.systems", status: "active" },
-            { env: "Production", url: "identity-api.afya.systems", status: "active" },
+            { env: "Desenvolvimento", url: "identity-api.develop.afya.systems", status: "active" },
+            { env: "Homologacao", url: "identity-api.staging.afya.systems", status: "active" },
+            { env: "Producao", url: "identity-api.afya.systems", status: "active" },
           ].map(e => (
             <div key={e.env} className="glass p-3 rounded-lg">
               <div className="flex items-center gap-1.5 mb-1">

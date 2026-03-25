@@ -7,10 +7,10 @@ import {
 } from "lucide-react";
 
 const STATS = [
-  { label: "Produtos Integrados", value: "3", suffix: "/11", icon: Globe, color: "blue" },
+  { label: "Produtos Integrados", value: "3", suffix: "/6", icon: Globe, color: "blue" },
   { label: "Endpoints API", value: "80+", suffix: "", icon: Code2, color: "cyan" },
-  { label: "Uptime SLA", value: "99.9", suffix: "%", icon: Activity, color: "emerald" },
-  { label: "Usuarios Migrados", value: "2M+", suffix: "", icon: Users, color: "purple" },
+  { label: "Disponibilidade SLA", value: "99.9", suffix: "%", icon: Activity, color: "emerald" },
+  { label: "Usuários Migrados", value: "250k+", suffix: "", icon: Users, color: "purple" },
 ];
 
 
@@ -161,13 +161,35 @@ export default function Home() {
         ))}
       </section>
 
-      {/* What is SSO + Cadastro Unico */}
+      {/* Programas */}
       <section className="animate-slide-up-delayed-2">
         <div className="flex items-center gap-2 mb-6">
-          <h2 className="text-2xl font-bold text-white">O que é?</h2>
+          <h2 className="text-2xl font-bold text-white">Programas</h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid sm:grid-cols-3 gap-4">
+          {/* Afya ID */}
+          <div className="bento-card p-6 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-purple-500/10 to-transparent rounded-bl-full" />
+            <div className="relative">
+              <div className="flex items-center gap-2 mb-3">
+                <Users className="w-5 h-5 text-purple-400" />
+                <h3 className="text-lg font-semibold">Afya ID</h3>
+              </div>
+              <p className="text-base font-semibold text-slate-200 mb-2">Você, único!</p>
+              <p className="text-sm text-slate-400 leading-relaxed mb-4">
+                Chega de sofrer com dezenas de formas de acesso.
+                Um acesso, <strong className="text-slate-300">total controle sobre seus dados</strong> em todo ecossistema Afya.
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {["Afya ID", "Match/Merge", "VUC", "CPF", "Multi-email"].map(tag => (
+                  <span key={tag} className="px-2 py-0.5 rounded-md bg-purple-500/10 text-[11px] font-medium text-purple-300">{tag}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* SSO */}
           <div className="bento-card p-6 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-blue-500/10 to-transparent rounded-bl-full" />
             <div className="relative">
@@ -176,32 +198,49 @@ export default function Home() {
                 <h3 className="text-lg font-semibold">SSO — Single Sign-On</h3>
               </div>
               <p className="text-sm text-slate-400 leading-relaxed mb-4">
-                Sistema centralizado de <strong className="text-slate-300">autenticação e autorização</strong> baseado
-                em OpenID Connect (OIDC) e OAuth 2.0 com PKCE. Permite que um usuário faça login uma única vez e
-                acesse todos os produtos Afya sem re-autenticação.
+                Sistema centralizado de <strong className="text-slate-300">autenticacao e autorizacao</strong> baseado
+                em OpenID Connect (OIDC) e OAuth 2.0 com PKCE. Faca login uma unica vez e
+                acesse todos os produtos com seu <strong className="text-slate-300">Afya ID</strong>.
+                Produto precisa sim de <strong className="text-amber-300">re-autenticacao</strong>.
               </p>
               <div className="flex flex-wrap gap-1.5">
-                {["OIDC", "PKCE", "JWT RS256", "MFA", "Widget"].map(tag => (
+                {["OIDC", "PKCE", "JWT RS256", "MFA", "Widget", "Re-auth"].map(tag => (
                   <span key={tag} className="px-2 py-0.5 rounded-md bg-blue-500/10 text-[11px] font-medium text-blue-300">{tag}</span>
                 ))}
               </div>
             </div>
           </div>
 
+          {/* Cadastro Unico */}
           <div className="bento-card p-6 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-cyan-500/10 to-transparent rounded-bl-full" />
             <div className="relative">
               <div className="flex items-center gap-2 mb-3">
-                <Users className="w-5 h-5 text-cyan-400" />
-                <h3 className="text-lg font-semibold">Cadastro Único</h3>
+                <Database className="w-5 h-5 text-cyan-400" />
+                <h3 className="text-lg font-semibold">Cadastro Unico</h3>
               </div>
-              <p className="text-sm text-slate-400 leading-relaxed mb-4">
-                Base unificada de identidade dos usuários Afya. Cada pessoa recebe um
-                <strong className="text-slate-300"> Afya ID</strong> — identificador único que agrega todos os emails,
-                CPFs e registros de produtos em um único perfil.
+              <p className="text-sm text-slate-400 leading-relaxed mb-3">
+                Grupos de dados unificados disponiveis para todo o ecossistema:
+              </p>
+              <div className="space-y-1.5 mb-4">
+                {[
+                  "Dados Pessoais (Documentos - Pessoa Fisica)",
+                  "Dados de Contato",
+                  "Dados sobre Escolaridade",
+                  "Documentos (incluindo dados de CRM)",
+                  "Dados de Escolaridade",
+                ].map(item => (
+                  <div key={item} className="flex items-start gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0 mt-0.5" />
+                    <span className="text-xs text-slate-300">{item}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[11px] text-slate-500 mb-3">
+                Precisa de um novo grupo? Solicite via formulario — a API de disparo de e-mail ja esta disponivel.
               </p>
               <div className="flex flex-wrap gap-1.5">
-                {["Afya ID", "Match/Merge", "VOOC", "CPF", "Multi-email"].map(tag => (
+                {["Dados Pessoais", "CRM", "Contato", "Escolaridade"].map(tag => (
                   <span key={tag} className="px-2 py-0.5 rounded-md bg-cyan-500/10 text-[11px] font-medium text-cyan-300">{tag}</span>
                 ))}
               </div>
@@ -327,23 +366,32 @@ export default function Home() {
 
       {/* Roadmap Summary */}
       <section>
-        <h2 className="text-2xl font-bold text-white mb-6">Roadmap Resumido</h2>
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl font-bold text-white">Roadmap Resumido</h2>
+          <NavLink to="/roadmap" className="flex items-center gap-1 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors">
+            Ver completo <ArrowRight className="w-3 h-3" />
+          </NavLink>
+        </div>
         <div className="space-y-3">
           {[
-            { q: "Q1 2026", items: ["OIDC Core + PKCE", "Cadastro Único v1", "Migration Engine", "Audit Trail"], status: "done" },
-            { q: "Q2 2026", items: ["Portal Gestão de Contas", "WhiteBook Integration", "Login Social expandido"], status: "current" },
-            { q: "Q3 2026", items: ["iClinic Integration", "Afya Papers", "Self-service onboarding"], status: "planned" },
+            { q: "Q1 2026", title: "Base & Núcleo", items: ["OIDC Core + PKCE", "Cadastro Único v1", "Motor de Migração", "Trilha de Auditoria", "Console Admin 39pg"], status: "done" },
+            { q: "Q2 2026", title: "Expansão", items: ["Afya One", "WhiteBook", "Console Admin (Product Center)", "Login Social (Google)", "Cadastro modular", "AfyaOne APP"], status: "current" },
+            { q: "Q3 2026", title: "Escala", items: ["iClinic", "RX Pro", "Receita Pro", "Onboarding self-service", "Sinc. Salesforce", "ENTRAID"], status: "planned" },
+            { q: "Q4 2026", title: "Corporativo", items: ["Educação Médica", "Pós-grad", "SSO Federado", "LGPD Avançado"], status: "planned" },
           ].map(phase => (
             <div key={phase.q} className="bento-card p-4 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6">
-              <div className="flex items-center gap-2 sm:w-28 flex-shrink-0">
+              <div className="flex items-center gap-2 sm:w-36 flex-shrink-0">
                 <div className={`w-2.5 h-2.5 rounded-full ${
                   phase.status === "done" ? "bg-emerald-400" :
                   phase.status === "current" ? "bg-blue-400 animate-pulse" : "bg-slate-600"
                 }`} />
-                <span className={`text-sm font-semibold ${
-                  phase.status === "done" ? "text-emerald-400" :
-                  phase.status === "current" ? "text-blue-400" : "text-slate-500"
-                }`}>{phase.q}</span>
+                <div>
+                  <span className={`text-sm font-semibold ${
+                    phase.status === "done" ? "text-emerald-400" :
+                    phase.status === "current" ? "text-blue-400" : "text-slate-500"
+                  }`}>{phase.q}</span>
+                  <p className="text-[10px] text-slate-600">{phase.title}</p>
+                </div>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {phase.items.map(item => (
