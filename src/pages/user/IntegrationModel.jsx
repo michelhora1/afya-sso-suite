@@ -5,24 +5,24 @@ const INTEGRATION_METHODS = [
     icon: Globe,
     title: "Widget Embarcado",
     color: "#ce0058",
-    desc: "O produto incorpora uma tela de login fornecida pelo SSO, diretamente dentro da interface. O usuario faz login sem perceber que saiu do produto. Toda a seguranca — validacao de senha, verificacao em duas etapas, recuperacao de conta — e gerenciada pelo SSO.",
-    advantage: "O produto nao precisa construir nem manter nada relacionado a login. Qualquer melhoria de seguranca que o SSO implemente e aplicada automaticamente a todos os produtos.",
+    desc: "O produto incorpora uma tela de login fornecida pelo SSO, diretamente dentro da interface. O usuário faz login sem perceber que saiu do produto. Toda a segurança — validação de senha, verificação em duas etapas, recuperação de conta — é gerenciada pelo SSO.",
+    advantage: "O produto não precisa construir nem manter nada relacionado a login. Qualquer melhoria de segurança que o SSO implemente é aplicada automaticamente a todos os produtos.",
   },
   {
     icon: ArrowRight,
-    title: "Redirect OIDC (padrao de mercado)",
+    title: "Redirect OIDC (padrão de mercado)",
     color: "#3b82f6",
-    desc: "O produto direciona o usuario para a tela do SSO, que autentica e retorna o controle ao produto com um token de acesso. E o mesmo modelo usado por Google, Microsoft, Apple e todos os grandes provedores de identidade do mercado.",
-    advantage: "Padrao aberto (OAuth2/OIDC), amplamente documentado, com ampla compatibilidade em frameworks e plataformas.",
+    desc: "O produto direciona o usuário para a tela do SSO, que autentica e retorna o controle ao produto com um token de acesso. É o mesmo modelo usado por Google, Microsoft, Apple e todos os grandes provedores de identidade do mercado.",
+    advantage: "Padrão aberto (OAuth2/OIDC), amplamente documentado, com ampla compatibilidade em frameworks e plataformas.",
   },
 ];
 
 const COMPARISON = [
   { aspect: "A senha fica apenas no SSO", widget: true, api: false, apiText: "A senha passa pelo produto" },
-  { aspect: "Produto atacado expoe tokens temporarios", widget: true, api: false, apiText: "Produto atacado expoe senhas permanentes" },
-  { aspect: "SSO controla verificacao em duas etapas", widget: true, api: false, apiText: "O produto decide se pede" },
-  { aspect: "Logout centralizado funciona imediatamente", widget: true, api: false, apiText: "Produto pode manter sessao apos logout" },
-  { aspect: "Um controlador de dados pessoais (SSO)", widget: true, api: false, apiText: "Multiplos controladores (SSO + cada produto)" },
+  { aspect: "Produto atacado expõe tokens temporários", widget: true, api: false, apiText: "Produto atacado expõe senhas permanentes" },
+  { aspect: "SSO controla verificação em duas etapas", widget: true, api: false, apiText: "O produto decide se pede" },
+  { aspect: "Logout centralizado funciona imediatamente", widget: true, api: false, apiText: "Produto pode manter sessão após logout" },
+  { aspect: "Um controlador de dados pessoais (SSO)", widget: true, api: false, apiText: "Múltiplos controladores (SSO + cada produto)" },
   { aspect: "Conformidade LGPD centralizada", widget: true, api: false, apiText: "Conformidade fragmentada entre N produtos" },
 ];
 
@@ -40,30 +40,30 @@ const BUILDING = [
     title: "Widget Responsivo",
     status: "Em desenvolvimento",
     statusColor: "#f59e0b",
-    desc: "Versao responsiva do widget que se adapta a diferentes resolucoes de tela, resolvendo a limitacao atual em dispositivos moveis.",
+    desc: "Versão responsiva do widget que se adapta a diferentes resoluções de tela, resolvendo a limitação atual em dispositivos móveis.",
   },
   {
     icon: Server,
-    title: "API de Gerenciamento de Usuarios",
+    title: "API de Gerenciamento de Usuários",
     status: "Q3 2026",
     statusColor: "#3b82f6",
-    desc: "API administrativa com controle de acesso granular para criar, consultar ou atualizar dados de usuarios de forma automatizada. Nao envolve senhas — o produto se autentica com credenciais de sistema.",
+    desc: "API administrativa com controle de acesso granular para criar, consultar ou atualizar dados de usuários de forma automatizada. Não envolve senhas — o produto se autentica com credenciais de sistema.",
   },
   {
     icon: Bell,
     title: "Webhooks",
     status: "Sob demanda",
     statusColor: "#8b5cf6",
-    desc: "Sistema de eventos para notificacao em tempo real quando algo muda no SSO — usuario criado, atualizado ou desativado.",
+    desc: "Sistema de eventos para notificação em tempo real quando algo muda no SSO — usuário criado, atualizado ou desativado.",
   },
 ];
 
 const DECISION_MATRIX = [
-  { need: "Usuarios fazem login no meu produto", solution: "Widget SSO ou OIDC", available: true, label: "Disponivel" },
-  { need: "Login em aplicativo mobile", solution: "OIDC com experiencia nativa", available: true, label: "Disponivel" },
-  { need: "Criar ou consultar usuarios por sistema", solution: "API de Gerenciamento (M2M)", available: false, label: "Q3 2026" },
-  { need: "Receber notificacoes de mudancas", solution: "Webhooks", available: false, label: "Sob demanda" },
-  { need: "Coletar email e senha no produto", solution: "Nao recomendado", available: null, label: "---" },
+  { need: "Usuários fazem login no meu produto", solution: "Widget SSO ou OIDC", available: true, label: "Disponível" },
+  { need: "Login em aplicativo mobile", solution: "OIDC com experiência nativa", available: true, label: "Disponível" },
+  { need: "Criar ou consultar usuários por sistema", solution: "API de Gerenciamento (M2M)", available: false, label: "Q3 2026" },
+  { need: "Receber notificações de mudanças", solution: "Webhooks", available: false, label: "Sob demanda" },
+  { need: "Coletar email e senha no produto", solution: "Não recomendado", available: null, label: "---" },
 ];
 
 export default function IntegrationModel() {
@@ -72,12 +72,12 @@ export default function IntegrationModel() {
       {/* Hero */}
       <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-12 sm:py-16">
         <div className="max-w-2xl">
-          <span className="text-[12px] font-bold text-[#ce0058] tracking-wide uppercase mb-3 block">Modelo de Integracao</span>
+          <span className="text-[12px] font-bold text-[#ce0058] tracking-wide uppercase mb-3 block">Modelo de Integração</span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1a1a1a] leading-tight mb-4">
             Como o <span className="text-[#ce0058]">SSO</span> protege o ecossistema
           </h1>
           <p className="text-lg text-[#49494d] leading-relaxed">
-            O SSO da Afya e o sistema centralizado de identidade que gerencia o login, a senha e os dados cadastrais de mais de 200.000 usuarios. Quando alguem faz login em qualquer produto Afya, e o SSO que valida a identidade — de forma que o produto nunca precise ver, armazenar ou manipular a senha do usuario.
+            O SSO da Afya é o sistema centralizado de identidade que gerencia o login, a senha e os dados cadastrais de mais de 200.000 usuários. Quando alguém faz login em qualquer produto Afya, é o SSO que valida a identidade — de forma que o produto nunca precise ver, armazenar ou manipular a senha do usuário.
           </p>
         </div>
       </section>
@@ -86,7 +86,7 @@ export default function IntegrationModel() {
       <section className="bg-[#fafafa]">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-2 text-center">Como os Produtos se Integram</h2>
-          <p className="text-sm text-[#69656c] text-center mb-10">Duas formas de integracao prontas para uso, ambas seguras por design.</p>
+          <p className="text-sm text-[#69656c] text-center mb-10">Duas formas de integração prontas para uso, ambas seguras por design.</p>
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {INTEGRATION_METHODS.map(method => (
               <div key={method.title} className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] hover:shadow-xl hover:shadow-black/5 transition-all duration-300 overflow-hidden">
@@ -113,10 +113,10 @@ export default function IntegrationModel() {
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ce0058]/5 border border-[#ce0058]/10 mb-4">
               <Shield className="w-4 h-4 text-[#ce0058]" />
-              <span className="text-xs font-bold text-[#ce0058]">Seguranca por Design</span>
+              <span className="text-xs font-bold text-[#ce0058]">Segurança por Design</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-2">Por que Nao Abrimos Endpoints Diretos</h2>
-            <p className="text-sm text-[#69656c] max-w-xl mx-auto">Como o SSO e centralizado, a senha de um usuario da acesso a todos os produtos Afya. Cada ponto de exposicao multiplica o risco.</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-2">Por que Não Abrimos Endpoints Diretos</h2>
+            <p className="text-sm text-[#69656c] max-w-xl mx-auto">Como o SSO é centralizado, a senha de um usuário dá acesso a todos os produtos Afya. Cada ponto de exposição multiplica o risco.</p>
           </div>
 
           {/* Comparison Table */}
@@ -157,7 +157,7 @@ export default function IntegrationModel() {
       <section className="bg-[#fafafa]">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-2 text-center">O que a Industria Pratica</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-2 text-center">O que a Indústria Pratica</h2>
             <p className="text-sm text-[#69656c] text-center mb-8">Os maiores provedores de identidade operam no mesmo modelo que adotamos.</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
               {INDUSTRY.map(provider => (
@@ -170,7 +170,7 @@ export default function IntegrationModel() {
             </div>
             <div className="mt-6 text-center">
               <p className="text-xs text-[#69656c] italic max-w-lg mx-auto">
-                O padrao e consistente: autenticacao via OIDC (a senha fica com o provedor) e gerenciamento via API administrativa separada. Nenhum deles permite que aplicacoes coletem e repassem senhas de usuarios finais.
+                O padrão é consistente: autenticação via OIDC (a senha fica com o provedor) e gerenciamento via API administrativa separada. Nenhum deles permite que aplicações coletem e repassem senhas de usuários finais.
               </p>
             </div>
           </div>
@@ -181,7 +181,7 @@ export default function IntegrationModel() {
       <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-2 text-center">O que Estamos Construindo</h2>
-          <p className="text-sm text-[#69656c] text-center mb-10">Evolucoes da plataforma para cobrir cenarios que hoje exigem workarounds.</p>
+          <p className="text-sm text-[#69656c] text-center mb-10">Evoluções da plataforma para cobrir cenários que hoje exigem workarounds.</p>
           <div className="grid md:grid-cols-3 gap-5">
             {BUILDING.map(item => (
               <div key={item.title} className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-6 hover:shadow-xl hover:shadow-black/5 transition-all duration-300">
@@ -208,13 +208,13 @@ export default function IntegrationModel() {
       <section className="bg-[#fafafa]">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-2 text-center">Qual Solucao Usar</h2>
-            <p className="text-sm text-[#69656c] text-center mb-8">Guia rapido para escolher a integracao certa.</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-2 text-center">Qual Solução Usar</h2>
+            <p className="text-sm text-[#69656c] text-center mb-8">Guia rápido para escolher a integração certa.</p>
             <div className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] overflow-hidden">
               {/* Table Header */}
               <div className="grid grid-cols-[1fr_1fr_auto] border-b border-[rgba(26,26,26,0.06)] bg-[rgba(26,26,26,0.02)]">
                 <div className="px-6 py-3"><span className="text-xs font-bold text-[#69656c] uppercase tracking-wider">Necessidade</span></div>
-                <div className="px-6 py-3"><span className="text-xs font-bold text-[#69656c] uppercase tracking-wider">Solucao</span></div>
+                <div className="px-6 py-3"><span className="text-xs font-bold text-[#69656c] uppercase tracking-wider">Solução</span></div>
                 <div className="px-6 py-3 w-32 text-center"><span className="text-xs font-bold text-[#69656c] uppercase tracking-wider">Status</span></div>
               </div>
               {DECISION_MATRIX.map((row, i) => (
@@ -252,19 +252,19 @@ export default function IntegrationModel() {
                 </div>
                 <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">O SSO simplifica responsabilidades</h3>
                 <p className="text-sm text-[#49494d] leading-relaxed mb-4">
-                  No modelo centralizado, o SSO assume a responsabilidade integral sobre seguranca de credenciais, conformidade com LGPD para dados de identidade, trilha de auditoria de acessos e politicas de seguranca (MFA, bloqueio de conta, expiracao de sessao).
+                  No modelo centralizado, o SSO assume a responsabilidade integral sobre segurança de credenciais, conformidade com LGPD para dados de identidade, trilha de auditoria de acessos e políticas de segurança (MFA, bloqueio de conta, expiração de sessão).
                 </p>
                 <p className="text-sm text-[#49494d] leading-relaxed">
-                  Se cada produto manipulasse credenciais diretamente, cada time assumiria individualmente mais de 30 responsabilidades operacionais — desde nunca registrar senhas em logs, ate implementar verificacao em duas etapas e garantir exclusao de dados sob solicitacao LGPD.
+                  Se cada produto manipulasse credenciais diretamente, cada time assumiria individualmente mais de 30 responsabilidades operacionais — desde nunca registrar senhas em logs, até implementar verificação em duas etapas e garantir exclusão de dados sob solicitação LGPD.
                 </p>
               </div>
               {/* Right */}
               <div className="lg:w-[340px] flex-shrink-0 bg-[#fafafa] border-t lg:border-t-0 lg:border-l border-[rgba(26,26,26,0.04)] p-6 sm:p-8 flex flex-col justify-center gap-4">
                 {[
-                  { label: "Seguranca de credenciais", icon: Lock },
+                  { label: "Segurança de credenciais", icon: Lock },
                   { label: "Conformidade LGPD", icon: Scale },
                   { label: "Trilha de auditoria", icon: Shield },
-                  { label: "Politicas de MFA e sessao", icon: CheckCircle2 },
+                  { label: "Políticas de MFA e sessão", icon: CheckCircle2 },
                 ].map(item => (
                   <div key={item.label} className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-xl bg-[#ce0058]/5 flex items-center justify-center flex-shrink-0">
@@ -274,7 +274,7 @@ export default function IntegrationModel() {
                   </div>
                 ))}
                 <p className="text-[10px] text-[#69656c] mt-2 italic">
-                  A centralizacao nao e apenas uma escolha tecnica — e uma decisao de eficiencia operacional.
+                  A centralização não é apenas uma escolha técnica — é uma decisão de eficiência operacional.
                 </p>
               </div>
             </div>
@@ -284,7 +284,7 @@ export default function IntegrationModel() {
 
       {/* Footer note */}
       <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 pb-16">
-        <p className="text-center text-xs text-[#69656c]">Documento atualizado em marco de 2026.</p>
+        <p className="text-center text-xs text-[#69656c]">Documento atualizado em março de 2026.</p>
       </section>
     </div>
   );

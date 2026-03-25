@@ -64,15 +64,15 @@ const INTEGRATION_METHODS = [
     id: "widget",
     icon: Globe,
     title: "1. Widget SSO (embarcado via iframe)",
-    badge: "Disponivel",
+    badge: "Disponível",
     badgeColor: "emerald",
-    desc: "A forma mais rapida de integrar. O Widget renderiza a tela de login dentro do seu produto, sem que o usuario perceba a transicao. Login, OTP, esqueci minha senha e MFA — tudo incluso.",
+    desc: "A forma mais rápida de integrar. O Widget renderiza a tela de login dentro do seu produto, sem que o usuário perceba a transição. Login, OTP, esqueci minha senha e MFA — tudo incluso.",
     benefits: [
-      "Integracao em horas, nao dias",
+      "Integração em horas, não dias",
       "Zero responsabilidade sobre credenciais",
-      "MFA, OTP e recuperacao de senha inclusos automaticamente",
-      "Branding customizavel por aplicacao (cores, logo, textos)",
-      "Evolucao continua sem mudanca no seu codigo",
+      "MFA, OTP e recuperação de senha inclusos automaticamente",
+      "Branding customizável por aplicação (cores, logo, textos)",
+      "Evolução contínua sem mudança no seu código",
     ],
     code: `<div id="sso-container"
      data-client-id="app_xxx"
@@ -80,21 +80,21 @@ const INTEGRATION_METHODS = [
 </div>
 <script src="https://sso.afya.com.br/auth/iframe-widget.js"></script>`,
     codeLang: "html",
-    codeTitle: "Widget SSO — Integracao HTML",
-    note: "O Widget atual tem tamanho fixo. Estamos trabalhando em uma versao responsiva. Para mobile nativo, recomendamos o fluxo OIDC com Custom Tabs / ASWebAuthenticationSession.",
+    codeTitle: "Widget SSO — Integração HTML",
+    note: "O Widget atual tem tamanho fixo. Estamos trabalhando em uma versão responsiva. Para mobile nativo, recomendamos o fluxo OIDC com Custom Tabs / ASWebAuthenticationSession.",
   },
   {
     id: "oidc",
     icon: ArrowRight,
     title: "2. OIDC Authorization Code + PKCE (redirect)",
-    badge: "Disponivel",
+    badge: "Disponível",
     badgeColor: "emerald",
-    desc: "Redirect padrao OAuth2/OIDC para produtos que precisam de controle total da experiencia pos-login. Ideal para apps nativos (iOS/Android) e SPAs.",
+    desc: "Redirect padrão OAuth2/OIDC para produtos que precisam de controle total da experiência pós-login. Ideal para apps nativos (iOS/Android) e SPAs.",
     benefits: [
-      "PKCE obrigatorio (protecao contra interceptacao)",
+      "PKCE obrigatório (proteção contra interceptação)",
       "O produto recebe tokens, nunca credenciais",
-      "Scopes disponiveis: openid, profile, email",
-      "Tokens seguem o padrao JWT com claims padrao OIDC",
+      "Scopes disponíveis: openid, profile, email",
+      "Tokens seguem o padrão JWT com claims padrão OIDC",
     ],
     code: `GET https://sso.afya.com.br/auth/authorize?
     client_id=app_xxx&
@@ -136,13 +136,13 @@ customTabsIntent.launchUrl(context, Uri.parse(authURL))
     title: "3. API Administrativa M2M",
     badge: "Q3 2026",
     badgeColor: "blue",
-    desc: "Para produtos que precisam gerenciar usuarios (nao autenticar). API Machine-to-Machine com Client Credentials Grant para criar, consultar e atualizar usuarios programaticamente.",
+    desc: "Para produtos que precisam gerenciar usuários (não autenticar). API Machine-to-Machine com Client Credentials Grant para criar, consultar e atualizar usuários programaticamente.",
     benefits: [
-      "Autenticacao via Client Credentials Grant (client_id + client_secret)",
+      "Autenticação via Client Credentials Grant (client_id + client_secret)",
       "Scopes granulares: users:read, users:create, users:update",
-      "Filtro obrigatorio por organizacao",
+      "Filtro obrigatório por organização",
       "Rate limit dedicado",
-      "Audit log com identificacao do client",
+      "Audit log com identificação do client",
     ],
     code: `POST /auth/token
     grant_type=client_credentials&
@@ -154,7 +154,7 @@ GET /admin/api/v1/users?organization_id=org_xxx
     Authorization: Bearer <m2m_token>`,
     codeLang: "http",
     codeTitle: "API M2M — Exemplo de uso",
-    note: "Em definicao de backlog para entrega no Q3 2026. Se voce tem essa necessidade, entre em contato com o time SSO.",
+    note: "Em definição de backlog para entrega no Q3 2026. Se você tem essa necessidade, entre em contato com o time SSO.",
   },
   {
     id: "webhooks",
@@ -162,63 +162,63 @@ GET /admin/api/v1/users?organization_id=org_xxx
     title: "4. Webhooks",
     badge: "Sob demanda",
     badgeColor: "purple",
-    desc: "Para produtos que precisam reagir a eventos do SSO (criacao, atualizacao ou desativacao de usuarios).",
+    desc: "Para produtos que precisam reagir a eventos do SSO (criação, atualização ou desativação de usuários).",
     benefits: [
-      "Notificacao push quando eventos relevantes ocorrem",
-      "Produto recebe apenas os dados necessarios",
-      "Assinatura HMAC para validacao de autenticidade",
-      "Retry automatico com backoff exponencial",
+      "Notificação push quando eventos relevantes ocorrem",
+      "Produto recebe apenas os dados necessários",
+      "Assinatura HMAC para validação de autenticidade",
+      "Retry automático com backoff exponencial",
     ],
     code: null,
-    note: "Sera construido sob demanda. Se o seu produto precisa de sincronizacao em tempo real, abra uma solicitacao com o time.",
+    note: "Será construído sob demanda. Se o seu produto precisa de sincronização em tempo real, abra uma solicitação com o time.",
   },
 ];
 
 const COMPARISON = [
-  { aspect: "Quem ve a senha", widget: "Apenas o SSO", api: "SSO + produto" },
-  { aspect: "Superficie de ataque", widget: "1 sistema", api: "N sistemas (cada produto)" },
-  { aspect: "XSS no frontend do produto", widget: "Nao captura senha", api: "Captura email + senha" },
-  { aspect: "Log acidental de senha", widget: "Impossivel", api: "Basta um console.log(req.body)" },
+  { aspect: "Quem vê a senha", widget: "Apenas o SSO", api: "SSO + produto" },
+  { aspect: "Superfície de ataque", widget: "1 sistema", api: "N sistemas (cada produto)" },
+  { aspect: "XSS no frontend do produto", widget: "Não captura senha", api: "Captura email + senha" },
+  { aspect: "Log acidental de senha", widget: "Impossível", api: "Basta um console.log(req.body)" },
   { aspect: "Controle de MFA", widget: "SSO decide e exige", api: "Produto decide se pede" },
-  { aspect: "Sessao centralizada", widget: "SSO gerencia (Redis, TTL)", api: "Fragmentada entre produtos" },
+  { aspect: "Sessão centralizada", widget: "SSO gerencia (Redis, TTL)", api: "Fragmentada entre produtos" },
   { aspect: "Single logout", widget: "SSO revoga, todos encerram", api: "Produto pode ignorar" },
   { aspect: "LGPD — controlador", widget: "SSO (centralizado)", api: "SSO + cada produto" },
 ];
 
 const FAQ_DATA = [
   {
-    q: "Mas a gente roda mTLS entre todos os servicos. A senha vai criptografada de ponta a ponta. Qual e o risco?",
-    a: "mTLS protege contra interceptacao em transito — e excelente nisso. Mas o risco de credenciais em API direta nao e o transito. E o que acontece nas pontas: a senha em memoria no processo do produto, em logs de error tracker (Sentry, Datadog, New Relic), em cache, em structured logging que nao redactou corretamente. mTLS nao protege contra XSS no frontend do produto capturando credenciais antes do envio. Sao vetores diferentes.",
+    q: "Mas a gente roda mTLS entre todos os serviços. A senha vai criptografada de ponta a ponta. Qual é o risco?",
+    a: "mTLS protege contra interceptação em trânsito — e é excelente nisso. Mas o risco de credenciais em API direta não é o trânsito. É o que acontece nas pontas: a senha em memória no processo do produto, em logs de error tracker (Sentry, Datadog, New Relic), em cache, em structured logging que não redactou corretamente. mTLS não protege contra XSS no frontend do produto capturando credenciais antes do envio. São vetores diferentes.",
   },
   {
-    q: "Somos o mesmo grupo. Somos Afya. Voces estao tratando a gente como terceiro.",
-    a: "A arquitetura de seguranca do SSO precisa funcionar independentemente de confianca organizacional. Se um unico produto for comprometido — por uma dependencia maliciosa no npm, por um XSS, por um erro humano — e esse produto tiver acesso a senhas, o incidente afeta 200.000+ usuarios em todo o ecossistema. A separacao nao e falta de confianca, e contencao de danos por design.",
+    q: "Somos o mesmo grupo. Somos Afya. Vocês estão tratando a gente como terceiro.",
+    a: "A arquitetura de segurança do SSO precisa funcionar independentemente de confiança organizacional. Se um único produto for comprometido — por uma dependência maliciosa no npm, por um XSS, por um erro humano — e esse produto tiver acesso a senhas, o incidente afeta 200.000+ usuários em todo o ecossistema. A separação não é falta de confiança, é contenção de danos por design.",
   },
   {
-    q: "Se a Auth0 e o Keycloak tem Management API, por que voces nao podem?",
-    a: "Podemos, e vamos. A API M2M com Client Credentials esta planejada para o Q3 2026. Mas e importante notar: a Management API da Auth0 e a Admin REST API do Keycloak sao APIs de gerenciamento, nao de autenticacao. Nenhuma delas permite que o client colete a senha do usuario. Estamos construindo exatamente o que eles oferecem.",
+    q: "Se a Auth0 e o Keycloak têm Management API, por que vocês não podem?",
+    a: "Podemos, e vamos. A API M2M com Client Credentials está planejada para o Q3 2026. Mas é importante notar: a Management API da Auth0 e a Admin REST API do Keycloak são APIs de gerenciamento, não de autenticação. Nenhuma delas permite que o client colete a senha do usuário. Estamos construindo exatamente o que eles oferecem.",
   },
   {
-    q: "O widget de voces tem tamanho fixo. No celular, a experiencia e ruim.",
-    a: "Concordamos. A limitacao de responsividade do widget e um problema real que estamos enderecando. Enquanto a versao responsiva nao esta pronta, a alternativa para mobile nativo e o fluxo OIDC com Custom Tabs (Android) ou ASWebAuthenticationSession (iOS), que oferecem UX nativa sem expor credenciais.",
+    q: "O widget de vocês tem tamanho fixo. No celular, a experiência é ruim.",
+    a: "Concordamos. A limitação de responsividade do widget é um problema real que estamos endereçando. Enquanto a versão responsiva não está pronta, a alternativa para mobile nativo é o fluxo OIDC com Custom Tabs (Android) ou ASWebAuthenticationSession (iOS), que oferecem UX nativa sem expor credenciais.",
   },
   {
-    q: "A gente precisa de dados por eventos. Polling nao escala.",
-    a: "Concordamos tambem. Webhooks sao a resposta certa para esse cenario, e estao no roadmap. Se voce tem essa necessidade agora, entre em contato para priorizarmos juntos.",
+    q: "A gente precisa de dados por eventos. Polling não escala.",
+    a: "Concordamos também. Webhooks são a resposta certa para esse cenário, e estão no roadmap. Se você tem essa necessidade agora, entre em contato para priorizarmos juntos.",
   },
   {
-    q: "Eu tenho prazo. Se nao tiver API, vou montar auth local.",
-    a: "Entendemos a pressao. Mas um auth local que depois precisa ser migrado cria divida tecnica significativa, duplica a gestao de identidade e fragmenta a experiencia do usuario. A integracao via Widget ou OIDC PKCE leva horas a poucos dias. Estamos disponiveis para fazer pair programming na integracao e acelerar ao maximo.",
+    q: "Eu tenho prazo. Se não tiver API, vou montar auth local.",
+    a: "Entendemos a pressão. Mas um auth local que depois precisa ser migrado cria dívida técnica significativa, duplica a gestão de identidade e fragmenta a experiência do usuário. A integração via Widget ou OIDC PKCE leva horas a poucos dias. Estamos disponíveis para fazer pair programming na integração e acelerar ao máximo.",
   },
 ];
 
 const DECISION_MATRIX = [
-  { need: "Usuarios fazem login no meu produto", solution: "Widget SSO ou OIDC + PKCE", status: "Disponivel", color: "emerald" },
-  { need: "Login em app mobile nativo", solution: "OIDC + PKCE com Custom Tabs / ASWebAuth", status: "Disponivel", color: "emerald" },
-  { need: "Criar/consultar/atualizar usuarios via codigo", solution: "API M2M com Client Credentials", status: "Q3 2026", color: "blue" },
+  { need: "Usuários fazem login no meu produto", solution: "Widget SSO ou OIDC + PKCE", status: "Disponível", color: "emerald" },
+  { need: "Login em app mobile nativo", solution: "OIDC + PKCE com Custom Tabs / ASWebAuth", status: "Disponível", color: "emerald" },
+  { need: "Criar/consultar/atualizar usuários via código", solution: "API M2M com Client Credentials", status: "Q3 2026", color: "blue" },
   { need: "Ser notificado quando algo muda no SSO", solution: "Webhooks", status: "Sob demanda", color: "purple" },
-  { need: "Coletar email e senha no meu formulario", solution: "Nao suportado — usar Widget ou OIDC", status: "---", color: "red" },
-  { need: "Autenticar server-side sem redirect", solution: "Nao suportado — usar Widget ou OIDC", status: "---", color: "red" },
+  { need: "Coletar email e senha no meu formulário", solution: "Não suportado — usar Widget ou OIDC", status: "---", color: "red" },
+  { need: "Autenticar server-side sem redirect", solution: "Não suportado — usar Widget ou OIDC", status: "---", color: "red" },
 ];
 
 const BADGE_COLORS = {
@@ -258,9 +258,9 @@ export default function IntegrationGuide() {
           <span className="badge-new text-white">Novo</span>
           <span className="text-xs text-slate-400">Guia atualizado em Mar 2026</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">Guia de Integracao</h1>
+        <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">Guia de Integração</h1>
         <p className="text-slate-400 max-w-2xl">
-          Modelo de autenticacao, formas de integracao, racionalidade de seguranca e decisoes de design do SSO Afya — tudo que o time tecnico precisa saber.
+          Modelo de autenticação, formas de integração, racionalidade de segurança e decisões de design do SSO Afya — tudo que o time técnico precisa saber.
         </p>
       </div>
 
@@ -268,17 +268,17 @@ export default function IntegrationGuide() {
       <div className="bento-card p-5 sm:p-6 animate-slide-up-delayed">
         <div className="flex items-center gap-2 mb-4">
           <Lock className="w-4 h-4 text-blue-400" />
-          <h2 className="text-base font-semibold text-white">Modelo de Autenticacao</h2>
+          <h2 className="text-base font-semibold text-white">Modelo de Autenticação</h2>
         </div>
         <p className="text-sm text-slate-400 leading-relaxed mb-4">
-          O SSO opera como <strong className="text-slate-200">provedor de identidade centralizado (IdP)</strong> para todo o ecossistema — mais de 200.000 usuarios ativos em dezenas de produtos. O modelo segue o padrao <strong className="text-blue-400">OpenID Connect (OIDC)</strong> com Authorization Code Flow + PKCE, o mesmo adotado por Auth0, Okta, Google Identity, Azure AD e Keycloak.
+          O SSO opera como <strong className="text-slate-200">provedor de identidade centralizado (IdP)</strong> para todo o ecossistema — mais de 200.000 usuários ativos em dezenas de produtos. O modelo segue o padrão <strong className="text-blue-400">OpenID Connect (OIDC)</strong> com Authorization Code Flow + PKCE, o mesmo adotado por Auth0, Okta, Google Identity, Azure AD e Keycloak.
         </p>
         <Alert type="info">
-          <strong>Nenhum produto coleta ou manipula credenciais de usuario.</strong> O login acontece nas telas controladas pelo SSO (via Widget embarcado ou redirect OIDC), e o produto recebe apenas tokens.
+          <strong>Nenhum produto coleta ou manipula credenciais de usuário.</strong> O login acontece nas telas controladas pelo SSO (via Widget embarcado ou redirect OIDC), e o produto recebe apenas tokens.
         </Alert>
         <div className="mt-4">
           <CodeBlock
-            title="Fluxo de Autenticacao — Visao Geral"
+            title="Fluxo de Autenticação — Visão Geral"
             language="text"
             code={`Produto              SSO (Widget / Redirect)         BLH API
   |                         |                           |
@@ -298,7 +298,7 @@ export default function IntegrationGuide() {
       <div className="space-y-3 animate-slide-up-delayed-2">
         <div className="flex items-center gap-2 mb-1">
           <Code2 className="w-4 h-4 text-cyan-400" />
-          <h2 className="text-lg font-semibold text-white">Formas de Integracao</h2>
+          <h2 className="text-lg font-semibold text-white">Formas de Integração</h2>
         </div>
 
         {INTEGRATION_METHODS.map(method => {
@@ -363,10 +363,10 @@ export default function IntegrationGuide() {
       <div className="space-y-4">
         <div className="flex items-center gap-2">
           <Shield className="w-4 h-4 text-red-400" />
-          <h2 className="text-lg font-semibold text-white">Por que Nao Oferecemos Endpoints de Autenticacao Direta</h2>
+          <h2 className="text-lg font-semibold text-white">Por que Não Oferecemos Endpoints de Autenticação Direta</h2>
         </div>
         <p className="text-sm text-slate-400 leading-relaxed">
-          Sabemos que pode parecer mais simples ter um <code className="text-xs text-blue-400 font-mono">POST /auth/login</code> que recebe email e senha e retorna tokens. Mas essa abordagem viola principios fundamentais de seguranca de identidade. O IdP deve ser o unico a interagir com credenciais do usuario — norma definida pelo OAuth2 e reforcada pelo OIDC.
+          Sabemos que pode parecer mais simples ter um <code className="text-xs text-blue-400 font-mono">POST /auth/login</code> que recebe email e senha e retorna tokens. Mas essa abordagem viola princípios fundamentais de segurança de identidade. O IdP deve ser o único a interagir com credenciais do usuário — norma definida pelo OAuth2 e reforçada pelo OIDC.
         </p>
 
         {/* Comparison table */}
@@ -405,7 +405,7 @@ export default function IntegrationGuide() {
 
         {/* ROPC note */}
         <Alert type="warning">
-          <strong>Sobre o ROPC (Resource Owner Password Credentials):</strong> o proprio RFC 6749 o classifica com restricao "SHOULD NOT be used", e o draft do OAuth 2.1 remove o ROPC completamente da especificacao. Adotar um flow que esta sendo descontinuado nao e uma decisao sustentavel.
+          <strong>Sobre o ROPC (Resource Owner Password Credentials):</strong> o próprio RFC 6749 o classifica com restrição "SHOULD NOT be used", e o draft do OAuth 2.1 remove o ROPC completamente da especificação. Adotar um flow que está sendo descontinuado não é uma decisão sustentável.
         </Alert>
 
         {/* Industry */}
@@ -452,14 +452,14 @@ export default function IntegrationGuide() {
 
       {/* Decision Matrix */}
       <div className="space-y-4">
-        <h2 className="text-lg font-semibold text-white">Matriz de Decisao Rapida</h2>
+        <h2 className="text-lg font-semibold text-white">Matriz de Decisão Rápida</h2>
         <div className="bento-card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-white/[0.06]">
                   <th className="px-5 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Sua necessidade</th>
-                  <th className="px-5 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Solucao recomendada</th>
+                  <th className="px-5 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Solução recomendada</th>
                   <th className="px-5 py-3 text-center text-xs font-bold text-slate-500 uppercase tracking-wider">Disponibilidade</th>
                 </tr>
               </thead>
@@ -482,7 +482,7 @@ export default function IntegrationGuide() {
       </div>
 
       {/* Footer */}
-      <p className="text-xs text-slate-600 text-center pt-4">Documento atualizado em marco de 2026.</p>
+      <p className="text-xs text-slate-600 text-center pt-4">Documento atualizado em março de 2026.</p>
     </div>
   );
 }
