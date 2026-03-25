@@ -2,8 +2,8 @@ import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
   Home, Network, Rocket, Code2, LayoutGrid, Users, HelpCircle,
-  FileText, ClipboardCheck, Menu, X, ChevronRight, Search,
-  ExternalLink, Sparkles, Target
+  FileText, ClipboardCheck, Menu, X, ChevronRight,
+  ExternalLink, Target
 } from "lucide-react";
 
 const NAV = [
@@ -21,7 +21,6 @@ const NAV = [
 
 export default function DocsLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
 
   const currentPage = NAV.find(n => n.to === location.pathname) || NAV[0];
@@ -64,18 +63,6 @@ export default function DocsLayout({ children }) {
             className="lg:hidden p-1.5 rounded-lg hover:bg-white/5 transition-colors"
           >
             <X className="w-4 h-4 text-slate-400" />
-          </button>
-        </div>
-
-        {/* Search */}
-        <div className="px-4 py-3">
-          <button
-            onClick={() => setSearchOpen(!searchOpen)}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg glass glass-hover text-sm text-slate-400 transition-all"
-          >
-            <Search className="w-3.5 h-3.5" />
-            <span>Buscar na documentação...</span>
-            <kbd className="ml-auto text-[10px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono">⌘K</kbd>
           </button>
         </div>
 
