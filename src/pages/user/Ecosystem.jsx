@@ -1,24 +1,24 @@
 import { ArrowRight } from "lucide-react";
 
 const PRODUCTS = [
-  { name: "Receita Pro", area: "Prescricao digital", audience: "Medicos", status: "integrated", team: "Time Receita Pro", desc: "Prescricao digital integrada ao ecossistema Afya. Integrado v1." },
-  { name: "Marketplace", area: "Marketplace", audience: "Todos", status: "integrated", team: "Time Marketplace", desc: "Marketplace de produtos e servicos Afya. Integrado v1." },
-  { name: "Afya One", area: "Plataforma unificada", audience: "Todos", status: "integrated", team: "Time Afya One", desc: "A plataforma unificada da Afya — principal produto estrategico. Integrado v2." },
-  { name: "Portal Afya", area: "Conteudo medico", audience: "Todos", status: "backlog", team: "Time Portal", desc: "Hub de conteudo e noticias medicas por especialidade." },
-  { name: "Medcel", area: "Residencia medica", audience: "Estudantes", status: "backlog", team: "Time Medcel", desc: "Preparacao para residencia com metodologia PACE." },
-  { name: "WhiteBook", area: "Decisao clinica", audience: "Medicos", status: "backlog", team: "Time WhiteBook", desc: "Solucao #1 para decisoes clinicas baseadas em evidencias." },
-  { name: "iClinic", area: "Gestao clinica", audience: "Medicos", status: "backlog", team: "Time iClinic", desc: "Software de gestao para clinicas e consultorios." },
-  { name: "Afya Papers", area: "Titulos medicos", audience: "Medicos", status: "backlog", team: "Time Papers", desc: "Preparacao para provas de titulos de especialidades." },
-  { name: "Educacao Medica", area: "Pos-graduacao", audience: "Medicos", status: "backlog", team: "Time Edu", desc: "Maior pos-graduacao medica do Brasil (ex-IPEMED)." },
-  { name: "Glic", area: "Saude digital", audience: "Pacientes", status: "backlog", team: "Time Glic", desc: "App para diabetes, hipertensao e obesidade." },
-  { name: "RX PRO", area: "Farmaceutico", audience: "Medicos", status: "backlog", team: "Time RX PRO", desc: "Canal entre laboratorios e medicos, amostras gratis." },
-  { name: "Medical Harbour", area: "Educacao global", audience: "Educadores", status: "backlog", team: "Time MH", desc: "Educacao em saude digital em 30+ paises." },
-  { name: "iClinic Pay", area: "Pagamentos", audience: "Gestores", status: "backlog", team: "Time iClinic Pay", desc: "Sistema de pagamentos integrado ao ecossistema." },
+  { name: "Receita Pro", area: "Prescrição digital", audience: "Médicos", status: "integrated", team: "Time Receita Pro", desc: "Prescrição digital integrada ao ecossistema Afya.", version: "v1" },
+  { name: "Marketplace", area: "Marketplace", audience: "Todos", status: "integrated", team: "Time Marketplace", desc: "Marketplace de produtos e serviços Afya.", version: "v1" },
+  { name: "Afya One", area: "Plataforma unificada", audience: "Todos", status: "integrated", team: "Time Afya One", desc: "A plataforma unificada da Afya — principal produto estratégico.", version: "v2" },
+  { name: "Portal Afya", area: "Conteúdo médico", audience: "Todos", status: "backlog", team: "Time Portal", desc: "Hub de conteúdo e notícias médicas por especialidade.", version: null },
+  { name: "Medcel", area: "Residência médica", audience: "Estudantes", status: "backlog", team: "Time Medcel", desc: "Preparação para residência com metodologia PACE.", version: null },
+  { name: "WhiteBook", area: "Decisão clínica", audience: "Médicos", status: "backlog", team: "Time WhiteBook", desc: "Solução #1 para decisões clínicas baseadas em evidências.", version: null },
+  { name: "iClinic", area: "Gestão clínica", audience: "Médicos", status: "backlog", team: "Time iClinic", desc: "Software de gestão para clínicas e consultórios.", version: null },
+  { name: "Afya Papers", area: "Títulos médicos", audience: "Médicos", status: "backlog", team: "Time Papers", desc: "Preparação para provas de títulos de especialidades.", version: null },
+  { name: "Educação Médica", area: "Pós-graduação", audience: "Médicos", status: "backlog", team: "Time Edu", desc: "Maior pós-graduação médica do Brasil (ex-IPEMED).", version: null },
+  { name: "Glic", area: "Saúde digital", audience: "Pacientes", status: "backlog", team: "Time Glic", desc: "App para diabetes, hipertensão e obesidade.", version: null },
+  { name: "RX PRO", area: "Farmacêutico", audience: "Médicos", status: "backlog", team: "Time RX PRO", desc: "Canal entre laboratórios e médicos, amostras grátis.", version: null },
+  { name: "Medical Harbour", area: "Educação global", audience: "Educadores", status: "backlog", team: "Time MH", desc: "Educação em saúde digital em 30+ países.", version: null },
+  { name: "iClinic Pay", area: "Pagamentos", audience: "Gestores", status: "backlog", team: "Time iClinic Pay", desc: "Sistema de pagamentos integrado ao ecossistema.", version: null },
 ];
 
 const STATUS_CONFIG = {
   integrated: { label: "Integrado", bg: "bg-[#10b981]", border: "border-[#10b981]/20", text: "text-white", barWidth: "100%" },
-  integrating: { label: "Em integracao", bg: "bg-[#3b82f6]", border: "border-[#3b82f6]/20", text: "text-white", barWidth: "60%" },
+  integrating: { label: "Em integração", bg: "bg-[#3b82f6]", border: "border-[#3b82f6]/20", text: "text-white", barWidth: "60%" },
   importing: { label: "Importando dados", bg: "bg-[#f59e0b]", border: "border-[#f59e0b]/20", text: "text-white", barWidth: "40%" },
   planned: { label: "Planejado", bg: "bg-[#d4d4d8]", border: "border-[rgba(26,26,26,0.08)]", text: "text-[#69656c]", barWidth: "10%" },
   backlog: { label: "Backlog", bg: "bg-[#e5e5e5]", border: "border-[rgba(26,26,26,0.06)]", text: "text-[#9ca3af]", barWidth: "2%" },
@@ -43,7 +43,7 @@ function IntegrationDiagram() {
           { x: 720, y: 130, name: "WhiteBook", color: "#9ca3af", status: "○" },
           { x: 50, y: 270, name: "iClinic", color: "#9ca3af", status: "○" },
           { x: 720, y: 270, name: "Papers", color: "#9ca3af", status: "○" },
-          { x: 80, y: 370, name: "Edu Medica", color: "#9ca3af", status: "○" },
+          { x: 80, y: 370, name: "Edu Médica", color: "#9ca3af", status: "○" },
           { x: 250, y: 390, name: "Glic", color: "#9ca3af", status: "○" },
           { x: 520, y: 390, name: "RX PRO", color: "#9ca3af", status: "○" },
           { x: 690, y: 370, name: "iClinic Pay", color: "#9ca3af", status: "○" },
@@ -90,6 +90,31 @@ export default function Ecosystem() {
         </div>
       </section>
 
+      {/* Como aderir ao SSO — em destaque */}
+      <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 pb-16">
+        <div className="bg-gradient-to-r from-[#ce0058]/5 to-[#3b82f6]/5 rounded-3xl border border-[#ce0058]/10 p-6 sm:p-10">
+          <h2 className="text-2xl font-bold text-[#1a1a1a] mb-2 text-center">Como aderir ao SSO</h2>
+          <p className="text-sm text-[#69656c] text-center mb-8 max-w-lg mx-auto">
+            O processo de adesão de um novo produto ao SSO & Cadastro Único.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+            {[
+              { step: "1", title: "Kickoff", desc: "Reunião entre time Foundation e time do produto para alinhar requisitos e branding.", icon: "🤝" },
+              { step: "2", title: "Configuração", desc: "Time Foundation registra a aplicação, configura branding, campos e redirect URIs.", icon: "⚙️" },
+              { step: "3", title: "Integração", desc: "Time do produto implementa o Widget ou Authorization Code Flow + PKCE.", icon: "🔧" },
+              { step: "4", title: "Go-Live", desc: "Testes em staging, migração de usuários (se necessário) e deploy em produção.", icon: "🚀" },
+            ].map(s => (
+              <div key={s.step} className="bg-white rounded-2xl border border-[rgba(26,26,26,0.06)] p-5 text-center shadow-sm">
+                <span className="text-2xl mb-2 block">{s.icon}</span>
+                <div className="w-7 h-7 rounded-full bg-[#ce0058] text-white text-xs font-bold flex items-center justify-center mx-auto mb-2">{s.step}</div>
+                <h3 className="text-sm font-bold text-[#1a1a1a] mb-1">{s.title}</h3>
+                <p className="text-xs text-[#69656c] leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Integration Map */}
       <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 pb-16">
         <div className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-6 sm:p-10">
@@ -106,7 +131,10 @@ export default function Ecosystem() {
       {/* Product Cards */}
       <section className="bg-[#fafafa]">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">
-          <h2 className="text-2xl font-bold text-[#1a1a1a] mb-8">Detalhamento por Produto</h2>
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-2xl font-bold text-[#1a1a1a]">Detalhamento por Produto</h2>
+            <span className="text-xs font-semibold text-[#3b82f6] bg-[#3b82f6]/8 px-3 py-1 rounded-full">Versão atual do SSO: v2</span>
+          </div>
           <div className="space-y-3">
             {PRODUCTS.map(product => {
               const s = STATUS_CONFIG[product.status];
@@ -127,6 +155,9 @@ export default function Ecosystem() {
                         <p className="text-xs text-[#49494d] font-medium">{product.area}</p>
                         <p className="text-[10px] text-[#69656c]">{product.team}</p>
                       </div>
+                      {product.version && (
+                        <span className="px-2 py-0.5 rounded-full bg-[#3b82f6]/8 text-[10px] font-bold text-[#3b82f6]">{product.version}</span>
+                      )}
                       <span className={`px-3 py-1 rounded-full text-[11px] font-bold ${s.bg} ${s.text}`}>
                         {s.label}
                       </span>
@@ -140,29 +171,6 @@ export default function Ecosystem() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* How integration works */}
-      <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">
-        <h2 className="text-2xl font-bold text-[#1a1a1a] mb-2 text-center">Como funciona a integração?</h2>
-        <p className="text-sm text-[#69656c] text-center mb-10 max-w-lg mx-auto">
-          O processo de integração de um novo produto ao SSO.
-        </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
-          {[
-            { step: "1", title: "Kickoff", desc: "Reunião entre time Foundation e time do produto para alinhar requisitos e branding.", icon: "🤝" },
-            { step: "2", title: "Configuração", desc: "Time Foundation registra a aplicação, configura branding, campos e redirect URIs.", icon: "⚙️" },
-            { step: "3", title: "Integração", desc: "Time do produto implementa o Widget ou Authorization Code Flow + PKCE.", icon: "🔧" },
-            { step: "4", title: "Go-Live", desc: "Testes em staging, migração de usuários (se necessário) e deploy em produção.", icon: "🚀" },
-          ].map(s => (
-            <div key={s.step} className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-5 text-center">
-              <span className="text-2xl mb-2 block">{s.icon}</span>
-              <div className="w-7 h-7 rounded-full bg-[#ce0058] text-white text-xs font-bold flex items-center justify-center mx-auto mb-2">{s.step}</div>
-              <h3 className="text-sm font-bold text-[#1a1a1a] mb-1">{s.title}</h3>
-              <p className="text-xs text-[#69656c] leading-relaxed">{s.desc}</p>
-            </div>
-          ))}
         </div>
       </section>
     </div>

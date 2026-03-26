@@ -1,76 +1,88 @@
-import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { ArrowRight, Shield, Users, Layers, Key, BarChart3, CheckCircle2, TrendingUp, Globe, Clock, Circle, Target } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Shield, Users, Key, BarChart3, CheckCircle2, TrendingUp, Globe, Heart, Target, Building2, Eye, Zap, Layers } from "lucide-react";
 
 const STATS = [
   { value: "2M+", label: "Meta usuários no Cadastro Único", color: "#ce0058" },
   { value: "Todos", label: "Produtos no ecossistema Afya", color: "#1a1a1a" },
   { value: "99.9%", label: "Meta de disponibilidade SLA", color: "#10b981" },
-  { value: "Aumentar", label: "Aderência de clientes para todos os produtos", color: "#ce0058" },
 ];
 
-const VALUE_PROPS = [
+const BENEFITS_CLIENT = [
   {
     icon: Key,
-    title: "Um login, todos os produtos",
-    desc: "Faça login uma única vez e acesse todos os produtos com seu Afya ID. Produto precisa sim de re-autenticação.",
+    title: "Um único acesso para tudo",
+    desc: "O médico ou estudante faz login uma vez e acessa WhiteBook, Medcel, iClinic e todos os produtos — sem precisar lembrar múltiplas senhas.",
+  },
+  {
+    icon: Zap,
+    title: "Fluidez entre produtos",
+    desc: "Navegar entre produtos do ecossistema sem fricção, com sessão compartilhada e experiência consistente.",
+  },
+  {
+    icon: Heart,
+    title: "Mais fácil aderir a novos produtos",
+    desc: "Ao experimentar um novo produto Afya, o perfil já existe. Basta acessar — sem refazer cadastro, sem confirmar dados já conhecidos.",
   },
   {
     icon: Users,
-    title: "Você, único! (Afya ID)",
-    desc: "Chega de sofrer com dezenas de formas de acesso. Um acesso, total controle sobre seus dados em todo ecossistema Afya.",
+    title: "Controle total sobre seus dados",
+    desc: "Um único lugar para gerenciar perfil, dados de contato, documentos e preferências — com transparência LGPD.",
   },
+];
+
+const BENEFITS_AFYA = [
   {
-    icon: Shield,
-    title: "Segurança de nível corporativo",
-    desc: "MFA, auditoria completa, tokens JWT RS256, proteção anti brute-force e conformidade LGPD em uma camada única.",
+    icon: Eye,
+    title: "Visão 360° dos usuários",
+    desc: "Saber quantos médicos, estudantes, de quais especialidades, e o que usam — base para decisões de negócio e produto.",
   },
   {
     icon: Layers,
-    title: "Widget pronto para integração",
-    desc: "Times de produto integram via widget embarcável com branding customizável. Sem precisar reconstruir telas de login.",
+    title: "Widget pronto, integração em dias",
+    desc: "Times de produto não precisam construir autenticação. Widget embarcável com branding customizável pronto para uso.",
   },
   {
-    icon: BarChart3,
-    title: "Visibilidade e governança",
-    desc: "Dashboard com métricas de uso, sessões ativas, audit logs e relatórios. Visão completa de quem acessa o quê.",
+    icon: Shield,
+    title: "Segurança corporativa unificada",
+    desc: "MFA, auditoria completa, tokens JWT RS256, proteção contra brute-force e conformidade LGPD em uma camada única.",
   },
   {
     icon: TrendingUp,
-    title: "Base para o Afya One",
+    title: "Base estrutural para o Afya One",
     desc: "O SSO e Cadastro Único são pré-requisitos fundamentais para a estratégia Afya One — a plataforma unificada.",
   },
 ];
 
 const PRODUCTS_SSO = [
-  { name: "Receita Pro", status: "integrated", area: "Prescricao Digital" },
-  { name: "Marketplace", status: "integrated", area: "Marketplace" },
-  { name: "Afya One", status: "integrating", area: "Plataforma" },
-  { name: "Portal Afya", status: "backlog", area: "Conteudo" },
-  { name: "Medcel", status: "backlog", area: "Educacao" },
-  { name: "WhiteBook", status: "backlog", area: "Decisao Clinica" },
-  { name: "iClinic", status: "backlog", area: "Gestao Clinica" },
-  { name: "Afya Papers", status: "backlog", area: "Titulos" },
-  { name: "Educacao Medica", status: "backlog", area: "Pos-graduacao" },
-  { name: "Glic", status: "backlog", area: "Saude Digital" },
-  { name: "RX PRO", status: "backlog", area: "Farmaceutico" },
-  { name: "iClinic Pay", status: "backlog", area: "Pagamentos" },
-  { name: "Medical Harbour", status: "backlog", area: "Educacao Global" },
+  { name: "Receita Pro", status: "integrated", area: "Prescrição Digital", version: "v1" },
+  { name: "Marketplace", status: "integrated", area: "Marketplace", version: "v1" },
+  { name: "Afya One", status: "integrating", area: "Plataforma", version: "v2" },
+  { name: "Portal Afya", status: "backlog", area: "Conteúdo", version: null },
+  { name: "Medcel", status: "backlog", area: "Educação", version: null },
+  { name: "WhiteBook", status: "backlog", area: "Decisão Clínica", version: null },
+  { name: "iClinic", status: "backlog", area: "Gestão Clínica", version: null },
+  { name: "Afya Papers", status: "backlog", area: "Títulos", version: null },
+  { name: "Educação Médica", status: "backlog", area: "Pós-graduação", version: null },
+  { name: "Glic", status: "backlog", area: "Saúde Digital", version: null },
+  { name: "RX PRO", status: "backlog", area: "Farmacêutico", version: null },
+  { name: "iClinic Pay", status: "backlog", area: "Pagamentos", version: null },
+  { name: "Medical Harbour", status: "backlog", area: "Educação Global", version: null },
 ];
 
 const PRODUCTS_VUC = [
-  { name: "Portal Afya", status: "integrated", area: "Conteudo" },
-  { name: "Medcel", status: "integrated", area: "Educacao" },
-  { name: "Receita Pro", status: "integrated", area: "Prescricao Digital" },
-  { name: "WhiteBook", status: "importing", area: "Decisao Clinica" },
-  { name: "Afya One", status: "planned", area: "Plataforma" },
-  { name: "iClinic", status: "planned", area: "Gestao Clinica" },
-  { name: "Afya Papers", status: "planned", area: "Titulos" },
-  { name: "Educacao Medica", status: "planned", area: "Pos-graduacao" },
-  { name: "Glic", status: "planned", area: "Saude Digital" },
-  { name: "RX PRO", status: "planned", area: "Farmaceutico" },
-  { name: "iClinic Pay", status: "planned", area: "Pagamentos" },
-  { name: "Medical Harbour", status: "planned", area: "Educacao Global" },
+  { name: "Portal Afya", status: "integrated", area: "Conteúdo", version: "v1" },
+  { name: "Medcel", status: "integrated", area: "Educação", version: "v1" },
+  { name: "Receita Pro", status: "integrated", area: "Prescrição Digital", version: "v1" },
+  { name: "WhiteBook", status: "importing", area: "Decisão Clínica", version: null },
+  { name: "Afya One", status: "planned", area: "Plataforma", version: null },
+  { name: "iClinic", status: "planned", area: "Gestão Clínica", version: null },
+  { name: "Afya Papers", status: "planned", area: "Títulos", version: null },
+  { name: "Educação Médica", status: "planned", area: "Pós-graduação", version: null },
+  { name: "Glic", status: "planned", area: "Saúde Digital", version: null },
+  { name: "RX PRO", status: "planned", area: "Farmacêutico", version: null },
+  { name: "iClinic Pay", status: "planned", area: "Pagamentos", version: null },
+  { name: "Medical Harbour", status: "planned", area: "Educação Global", version: null },
 ];
 
 const STATUS_LABEL = {
@@ -129,9 +141,10 @@ export default function UserHome() {
         </div>
       </section>
 
-      {/* Stats */}
+      {/* Objetivos */}
       <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 -mt-4">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <h2 className="text-sm font-bold text-[#69656c] uppercase tracking-wider mb-3">Objetivos</h2>
+        <div className="grid grid-cols-3 gap-4">
           {STATS.map(stat => (
             <div key={stat.label} className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-6 hover:shadow-lg hover:shadow-black/5 transition-all duration-300">
               <span className="text-3xl sm:text-4xl font-bold" style={{ color: stat.color }}>{stat.value}</span>
@@ -141,166 +154,152 @@ export default function UserHome() {
         </div>
       </section>
 
-      {/* O Problema */}
+      {/* Benefícios Esperados */}
       <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-20">
-        <div className="max-w-3xl mx-auto text-center mb-12">
+        <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-[#1a1a1a] mb-4">
-            Por que precisamos disso?
+            Benefícios Esperados
           </h2>
-          <p className="text-[#49494d] text-lg leading-relaxed">
-            Hoje, cada produto Afya tem seu próprio sistema de login e base de usuários.
-            Isso gera <strong className="text-[#1a1a1a]">fragmentação</strong>, cadastros duplicados e
-            uma experiência desconectada para médicos e estudantes.
+          <p className="text-[#49494d] text-lg leading-relaxed max-w-2xl mx-auto">
+            O impacto do SSO & Cadastro Único — primeiro para quem usa, depois para quem constrói.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {[
-            { before: "10+ logins diferentes", after: "1 único login (Afya ID)", emoji: "🔑" },
-            { before: "Cadastros duplicados entre produtos", after: "Identidade unificada com resolução inteligente", emoji: "👤" },
-            { before: "Cada time constrói autenticação", after: "Widget pronto, integração em dias", emoji: "⚡" },
-            { before: "Sem visibilidade de quem usa o quê", after: "Dashboard com métricas e auditoria", emoji: "📊" },
-            { before: "Senhas diferentes por produto", after: "Uma senha para todos os acessos", emoji: "🔐" },
-            { before: "Impossível lançar Afya One", after: "SSO é o alicerce do Afya One", emoji: "🏗️" },
-          ].map(item => (
-            <div key={item.before} className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-6 hover:shadow-lg hover:shadow-black/5 transition-all duration-300 group">
-              <span className="text-2xl mb-3 block">{item.emoji}</span>
-              <p className="text-sm text-[#69656c] line-through mb-2">{item.before}</p>
-              <p className="text-sm font-bold text-[#1a1a1a] flex items-start gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#10b981] flex-shrink-0 mt-0.5" />
-                {item.after}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Value Props */}
-      <section className="bg-[#fafafa]">
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-20">
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#1a1a1a] mb-4 text-center">
-            Capacidades entregues
-          </h2>
-          <p className="text-[#69656c] text-center mb-12 max-w-xl mx-auto">
-            O que o SSO e Cadastro Único já oferecem hoje para todo o ecossistema Afya.
-          </p>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
-            {VALUE_PROPS.map(item => (
-              <div key={item.title} className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-6 hover:shadow-lg hover:shadow-black/5 transition-all duration-300 group">
-                <div className="w-11 h-11 rounded-2xl bg-[#ce0058]/8 flex items-center justify-center mb-4 group-hover:bg-[#ce0058]/12 transition-colors">
-                  <item.icon className="w-5 h-5 text-[#ce0058]" />
-                </div>
-                <h3 className="text-base font-bold text-[#1a1a1a] mb-2">{item.title}</h3>
-                <p className="text-sm text-[#69656c] leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Ecosystem Status */}
-      <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-20">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+        <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          {/* Para o Cliente */}
           <div>
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-1">Status do Ecossistema</h2>
-            <p className="text-[#69656c] text-sm">Progresso de cada produto no ecossistema Afya.</p>
-          </div>
-          <NavLink to="/user/ecosystem" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#ce0058] hover:underline">
-            Ver detalhes <ArrowRight className="w-3.5 h-3.5" />
-          </NavLink>
-        </div>
-
-        {/* Tabs */}
-        <div className="flex gap-2 mb-4">
-          {[
-            { key: "sso", label: "Integracao SSO" },
-            { key: "vuc", label: "Import de Usuarios VUC" },
-          ].map(tab => (
-            <button
-              key={tab.key}
-              onClick={() => setEcoTab(tab.key)}
-              className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${
-                ecoTab === tab.key
-                  ? "bg-[#ce0058] text-white shadow-lg shadow-[#ce0058]/20"
-                  : "bg-[rgba(26,26,26,0.04)] text-[#69656c] hover:bg-[rgba(26,26,26,0.08)]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] overflow-hidden">
-          {activeProducts.map((p, i) => {
-            const s = STATUS_LABEL[p.status];
-            return (
-              <div key={p.name} className={`flex items-center justify-between px-6 py-4 ${i < activeProducts.length - 1 ? "border-b border-[rgba(26,26,26,0.04)]" : ""} hover:bg-[rgba(26,26,26,0.01)] transition-colors`}>
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#f5f5f5] to-[#ebebeb] flex items-center justify-center border border-[rgba(26,26,26,0.04)]">
-                    <span className="text-sm font-bold text-[#49494d]">{p.name.charAt(0)}</span>
-                  </div>
-                  <div>
-                    <span className="text-sm font-semibold text-[#1a1a1a]">{p.name}</span>
-                    <span className="text-xs text-[#69656c] ml-2">{p.area}</span>
-                  </div>
-                </div>
-                <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full ${s.bg}`}>
-                  <div className={`w-1.5 h-1.5 rounded-full ${s.dot}`} />
-                  <span className={`text-xs font-semibold ${s.color}`}>{s.text}</span>
-                </div>
+            <div className="flex items-center gap-2 mb-5">
+              <div className="w-8 h-8 rounded-xl bg-[#ce0058]/8 flex items-center justify-center">
+                <Heart className="w-4 h-4 text-[#ce0058]" />
               </div>
-            );
-          })}
+              <h3 className="text-lg font-bold text-[#1a1a1a]">Para o Cliente</h3>
+              <span className="text-xs text-[#69656c]">médico, estudante, profissional</span>
+            </div>
+            <div className="space-y-3">
+              {BENEFITS_CLIENT.map(item => (
+                <div key={item.title} className="bg-white rounded-2xl border border-[rgba(26,26,26,0.06)] p-5 hover:shadow-lg hover:shadow-black/5 transition-all duration-300 group">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-[#ce0058]/6 flex items-center justify-center flex-shrink-0 group-hover:bg-[#ce0058]/10 transition-colors">
+                      <item.icon className="w-5 h-5 text-[#ce0058]" />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-[#1a1a1a] mb-1">{item.title}</h4>
+                      <p className="text-xs text-[#69656c] leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Para a Afya */}
+          <div>
+            <div className="flex items-center gap-2 mb-5">
+              <div className="w-8 h-8 rounded-xl bg-[#3b82f6]/8 flex items-center justify-center">
+                <Building2 className="w-4 h-4 text-[#3b82f6]" />
+              </div>
+              <h3 className="text-lg font-bold text-[#1a1a1a]">Para a Afya</h3>
+              <span className="text-xs text-[#69656c]">times de produto, negócio, tech</span>
+            </div>
+            <div className="space-y-3">
+              {BENEFITS_AFYA.map(item => (
+                <div key={item.title} className="bg-white rounded-2xl border border-[rgba(26,26,26,0.06)] p-5 hover:shadow-lg hover:shadow-black/5 transition-all duration-300 group">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-[#3b82f6]/6 flex items-center justify-center flex-shrink-0 group-hover:bg-[#3b82f6]/10 transition-colors">
+                      <item.icon className="w-5 h-5 text-[#3b82f6]" />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-[#1a1a1a] mb-1">{item.title}</h4>
+                      <p className="text-xs text-[#69656c] leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Roadmap Resumido */}
+      {/* Status de Adesão ao SSO */}
       <section className="bg-[#fafafa]">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-20">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
             <div>
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-1">Roadmap</h2>
-              <p className="text-[#69656c] text-sm">Evolução planejada do SSO & Cadastro Único.</p>
+              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-1">Status de Adesão ao SSO</h2>
+              <p className="text-[#69656c] text-sm">Progresso de adesão de cada produto ao SSO & Cadastro Único. <span className="font-semibold text-[#3b82f6]">Versão atual do SSO: v2</span></p>
             </div>
-            <NavLink to="/user/roadmap" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#ce0058] hover:underline">
-              Ver roadmap completo <ArrowRight className="w-3.5 h-3.5" />
+            <NavLink to="/user/ecosystem" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#ce0058] hover:underline">
+              Ver detalhes <ArrowRight className="w-3.5 h-3.5" />
             </NavLink>
           </div>
 
-          <div className="space-y-4">
+          {/* Tabs */}
+          <div className="flex gap-2 mb-4">
             {[
-              { q: "Q1 2026", title: "Base & Núcleo", items: ["SSO OIDC + PKCE", "Cadastro Único v1", "Migração Portal Afya + Medcel", "Console Admin"], status: "done" },
-              { q: "Q2 2026", title: "Dívidas Críticas & Cadastro", items: ["Import VUC", "Validação CRM", "Social Login (Google)", "OTP SMS", "Receita Pro v2", "Jornadas múltiplas"], status: "current" },
-              { q: "Q3 2026", title: "Portal de Contas & Widgets", items: ["Portal de contas", "Biometria", "Widget entre produtos", "Widget perfil"], status: "planned" },
-              { q: "Q4 2026", title: "Escala & Corporativo", items: ["Educação Médica", "Pós-graduação", "SSO Federado", "LGPD Avançado", "ENTRAID"], status: "planned" },
-            ].map(phase => (
-              <div key={phase.q} className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-5 flex flex-col sm:flex-row sm:items-start gap-4 hover:shadow-lg hover:shadow-black/5 transition-all duration-300">
-                <div className="flex items-center gap-2.5 sm:w-40 flex-shrink-0">
-                  <div className={`w-2.5 h-2.5 rounded-full ${
-                    phase.status === "done" ? "bg-[#10b981]" :
-                    phase.status === "current" ? "bg-[#3b82f6] animate-pulse" : "bg-[#69656c]"
-                  }`} />
-                  <div>
-                    <span className={`text-sm font-bold ${
-                      phase.status === "done" ? "text-[#10b981]" :
-                      phase.status === "current" ? "text-[#3b82f6]" : "text-[#69656c]"
-                    }`}>{phase.q}</span>
-                    <p className="text-[11px] text-[#69656c]">{phase.title}</p>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {phase.items.map(item => (
-                    <span key={item} className={`px-3 py-1 rounded-full text-xs font-medium ${
-                      phase.status === "done" ? "bg-[#10b981]/10 text-[#10b981]" :
-                      phase.status === "current" ? "bg-[#3b82f6]/10 text-[#3b82f6]" : "bg-[rgba(26,26,26,0.04)] text-[#69656c]"
-                    }`}>{item}</span>
-                  ))}
-                </div>
-              </div>
+              { key: "sso", label: "Integração SSO" },
+              { key: "vuc", label: "Import de Usuários VUC" },
+            ].map(tab => (
+              <button
+                key={tab.key}
+                onClick={() => setEcoTab(tab.key)}
+                className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${
+                  ecoTab === tab.key
+                    ? "bg-[#ce0058] text-white shadow-lg shadow-[#ce0058]/20"
+                    : "bg-[rgba(26,26,26,0.04)] text-[#69656c] hover:bg-[rgba(26,26,26,0.08)]"
+                }`}
+              >
+                {tab.label}
+              </button>
             ))}
           </div>
+
+          <div className="bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] overflow-hidden">
+            {activeProducts.map((p, i) => {
+              const s = STATUS_LABEL[p.status];
+              return (
+                <div key={p.name} className={`flex items-center justify-between px-6 py-4 ${i < activeProducts.length - 1 ? "border-b border-[rgba(26,26,26,0.04)]" : ""} hover:bg-[rgba(26,26,26,0.01)] transition-colors`}>
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#f5f5f5] to-[#ebebeb] flex items-center justify-center border border-[rgba(26,26,26,0.04)]">
+                      <span className="text-sm font-bold text-[#49494d]">{p.name.charAt(0)}</span>
+                    </div>
+                    <div>
+                      <span className="text-sm font-semibold text-[#1a1a1a]">{p.name}</span>
+                      <span className="text-xs text-[#69656c] ml-2">{p.area}</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {p.version && (
+                      <span className="px-2 py-0.5 rounded-full bg-[#3b82f6]/8 text-[10px] font-bold text-[#3b82f6]">{p.version}</span>
+                    )}
+                    <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full ${s.bg}`}>
+                      <div className={`w-1.5 h-1.5 rounded-full ${s.dot}`} />
+                      <span className={`text-xs font-semibold ${s.color}`}>{s.text}</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
+      </section>
+
+      {/* Roadmap CTA */}
+      <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-12">
+        <NavLink
+          to="/user/roadmap"
+          className="group flex items-center justify-between bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-6 sm:p-8 hover:shadow-xl hover:shadow-black/5 hover:border-[#ce0058]/15 transition-all duration-300"
+        >
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#ce0058]/8 flex items-center justify-center">
+              <Target className="w-6 h-6 text-[#ce0058]" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-[#1a1a1a] group-hover:text-[#ce0058] transition-colors">Roadmap</h3>
+              <p className="text-sm text-[#69656c]">Evolução planejada do SSO & Cadastro Único — Q1 2026 a 2027+</p>
+            </div>
+          </div>
+          <ArrowRight className="w-5 h-5 text-[#69656c] group-hover:text-[#ce0058] group-hover:translate-x-1 transition-all" />
+        </NavLink>
       </section>
 
       {/* Time */}
@@ -373,10 +372,10 @@ export default function UserHome() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { to: "/user/login-journey", label: "Jornada de Login", desc: "Fluxo completo de autenticação passo a passo", icon: "🔑" },
+            { to: "/user/integration-model", label: "Modelo de Integração", desc: "Como o SSO protege o ecossistema", icon: "🛡️" },
             { to: "/user/cadastro-unico", label: "Cadastro Único", desc: "Como funciona a resolução de identidade", icon: "👤" },
-            { to: "/user/ecosystem", label: "Ecossistema", desc: "Integração com todos os times e produtos", icon: "🌐" },
+            { to: "/user/ecosystem", label: "Ecossistema", desc: "Status de adesão e como aderir ao SSO", icon: "🌐" },
             { to: "/user/architecture", label: "Arquitetura", desc: "Visão técnica de alto nível", icon: "🏛️" },
-            { to: "/user/roadmap", label: "Roadmap", desc: "Evolução planejada do SSO & Cadastro Único", icon: "🎯" },
           ].map(card => (
             <NavLink
               key={card.to}

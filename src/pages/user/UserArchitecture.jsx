@@ -91,7 +91,7 @@ export default function UserArchitecture() {
         <div className="max-w-2xl">
           <span className="text-[12px] font-bold text-[#8b5cf6] tracking-wide uppercase mb-3 block">Visão Técnica</span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1a1a1a] leading-tight mb-4">
-            Arquitetura & <span className="text-[#ce0058]">Roadmap</span>
+            <span className="text-[#ce0058]">Arquitetura</span> Técnica
           </h1>
           <p className="text-lg text-[#49494d] leading-relaxed">
             Visão de alto nível da arquitetura do sistema, stack tecnológica e plano de evolução.
@@ -135,76 +135,28 @@ export default function UserArchitecture() {
         </div>
       </section>
 
-      {/* Roadmap */}
+      {/* CTAs */}
       <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">
-        <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-2 text-center">Roadmap</h2>
-        <p className="text-sm text-[#69656c] text-center mb-10">Evolução planejada do SSO & Cadastro Único.</p>
-
-        <div className="max-w-3xl mx-auto space-y-6">
-          {[
-            {
-              quarter: "Q1 2026", status: "done", title: "Fundação",
-              items: ["OIDC Core + PKCE", "Cadastro Único v1 + Afya ID", "Migration Engine (Portal + Medcel)", "Console Admin (Nexus) com 39 features", "Widget embarcável", "Audit Trail + S3 export"],
-            },
-            {
-              quarter: "Q2 2026", status: "current", title: "Expansão",
-              items: ["Integração Afya One (passwordless)", "Importação WhiteBook", "Portal de gestão de contas", "Login social expandido (Google, Apple)", "Dashboard de métricas"],
-            },
-            {
-              quarter: "Q3 2026", status: "planned", title: "Escala",
-              items: ["Integração iClinic", "Integração Whitebook", "Self-service onboarding para produtos", "API Salesforce de sincronização"],
-            },
-            {
-              quarter: "Q4 2026", status: "planned", title: "Maturidade",
-              items: ["Integração Glic + RX PRO + Edu Médica", "Advanced analytics e reporting", "Expansão internacional (Medical Harbour)"],
-            },
-          ].map((phase, i) => (
-            <div key={phase.quarter} className="relative pl-8">
-              {/* Timeline line */}
-              {i < 3 && <div className="absolute left-[11px] top-12 w-0.5 h-[calc(100%+8px)]" style={{ background: phase.status === "done" ? "#10b981" : "rgba(26,26,26,0.06)" }} />}
-
-              {/* Dot */}
-              <div className={`absolute left-0 top-4 w-6 h-6 rounded-full border-2 flex items-center justify-center ${
-                phase.status === "done" ? "bg-[#10b981] border-[#10b981]" :
-                phase.status === "current" ? "bg-white border-[#ce0058]" : "bg-white border-[rgba(26,26,26,0.12)]"
-              }`}>
-                {phase.status === "done" && <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5 L4 7 L8 3" stroke="white" strokeWidth="1.5" fill="none"/></svg>}
-                {phase.status === "current" && <div className="w-2 h-2 rounded-full bg-[#ce0058] animate-pulse" />}
-              </div>
-
-              <div className={`bg-white rounded-3xl border p-6 ${phase.status === "current" ? "border-[#ce0058]/20 shadow-lg shadow-[#ce0058]/5" : "border-[rgba(26,26,26,0.06)]"}`}>
-                <div className="flex items-center gap-3 mb-3">
-                  <span className={`text-sm font-bold ${phase.status === "done" ? "text-[#10b981]" : phase.status === "current" ? "text-[#ce0058]" : "text-[#69656c]"}`}>
-                    {phase.quarter}
-                  </span>
-                  <span className="text-sm font-bold text-[#1a1a1a]">{phase.title}</span>
-                  {phase.status === "current" && <span className="px-2 py-0.5 rounded-full bg-[#ce0058]/10 text-[10px] font-bold text-[#ce0058]">ATUAL</span>}
-                  {phase.status === "done" && <span className="px-2 py-0.5 rounded-full bg-[#10b981]/10 text-[10px] font-bold text-[#10b981]">CONCLUÍDO</span>}
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {phase.items.map(item => (
-                    <span key={item} className={`px-3 py-1 rounded-full text-xs font-medium ${
-                      phase.status === "done" ? "bg-[#10b981]/8 text-[#10b981]" :
-                      phase.status === "current" ? "bg-[#ce0058]/8 text-[#ce0058]" : "bg-[rgba(26,26,26,0.04)] text-[#69656c]"
-                    }`}>{item}</span>
-                  ))}
-                </div>
-              </div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <NavLink
+            to="/user/roadmap"
+            className="group flex items-center justify-between bg-white rounded-3xl border border-[rgba(26,26,26,0.06)] p-6 hover:shadow-xl hover:shadow-black/5 hover:border-[#ce0058]/15 transition-all duration-300"
+          >
+            <div>
+              <h3 className="text-base font-bold text-[#1a1a1a] group-hover:text-[#ce0058] transition-colors">Roadmap Completo</h3>
+              <p className="text-xs text-[#69656c]">Evolução planejada do SSO & Cadastro Único</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* CTA to Dev Portal */}
-      <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 pb-16">
-        <div className="bg-gradient-to-r from-[#1a1a1a] to-[#2d2d2d] rounded-3xl p-8 sm:p-12 text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">Quer ver os detalhes técnicos?</h2>
-          <p className="text-sm text-white/60 mb-6 max-w-md mx-auto">
-            O Portal do Desenvolvedor tem documentação completa de APIs, endpoints, exemplos de código e guias de integração.
-          </p>
-          <NavLink to="/" className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1a1a1a] text-sm font-bold hover:scale-[1.02] transition-all shadow-lg">
-            Acessar Portal Dev
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="w-4 h-4 text-[#69656c] group-hover:text-[#ce0058] transition-all" />
+          </NavLink>
+          <NavLink
+            to="/"
+            className="group flex items-center justify-between bg-gradient-to-r from-[#1a1a1a] to-[#2d2d2d] rounded-3xl p-6 hover:shadow-xl transition-all duration-300"
+          >
+            <div>
+              <h3 className="text-base font-bold text-white">Portal do Desenvolvedor</h3>
+              <p className="text-xs text-white/50">APIs, endpoints, código e guias técnicos</p>
+            </div>
+            <ArrowRight className="w-4 h-4 text-white/50 group-hover:text-white transition-all" />
           </NavLink>
         </div>
       </section>

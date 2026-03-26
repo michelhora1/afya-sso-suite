@@ -1,4 +1,5 @@
-import { Shield, Lock, Globe, Smartphone, Server, Bell, CheckCircle2, XCircle, ArrowRight, Scale } from "lucide-react";
+import { useState } from "react";
+import { Shield, Lock, Globe, Smartphone, Server, Bell, CheckCircle2, XCircle, ArrowRight, Scale, ChevronDown, HelpCircle } from "lucide-react";
 
 const INTEGRATION_METHODS = [
   {
@@ -66,7 +67,43 @@ const DECISION_MATRIX = [
   { need: "Coletar email e senha no produto", solution: "Não recomendado", available: null, label: "---" },
 ];
 
+const LEADERSHIP_FAQ = [
+  {
+    q: "O que acontece se o SSO sair do ar? Todos os produtos param?",
+    a: "Não. Sessões existentes continuam funcionando — os tokens JWT são validados localmente pelo produto, sem depender do SSO em tempo real. Apenas novos logins são impactados durante uma eventual indisponibilidade. O SSO opera com target de 99.9% uptime, monitorado via OpenTelemetry com alertas automáticos.",
+  },
+  {
+    q: "Por que não usar Auth0 ou Okta direto? São soluções comprovadas.",
+    a: "Auth0 e Okta são excelentes, mas cobram por MAU (Monthly Active Users). Com 2M+ usuários, o custo seria proibitivo. Além disso, o SSO Afya integra nativamente com o Cadastro Único (resolução de identidade, Afya ID), mantém dados no Brasil (LGPD), e oferece customização total da experiência — algo limitado em plataformas terceiras.",
+  },
+  {
+    q: "Quanto tempo leva para integrar um produto como o WhiteBook?",
+    a: "A integração técnica via Widget leva horas a poucos dias. Via OIDC PKCE, poucos dias. O gargalo real não é código — é o alinhamento de requisitos: branding, campos de cadastro, redirect URIs e plano de migração de usuários. O time Foundation está disponível para pair programming e acelerar ao máximo.",
+  },
+  {
+    q: "E a latência? O login fica mais lento passando pelo SSO?",
+    a: "O overhead do SSO no fluxo de login é mínimo. O redirect OIDC adiciona uma chamada HTTP (authorize + token exchange), tipicamente < 200ms em condições normais. O Widget evita até o redirect, rodando inline via iframe. Tokens têm validade de 1h com refresh silencioso — após o primeiro login, o usuário não percebe o SSO.",
+  },
+  {
+    q: "E se eu precisar de dados de usuário via API? Não tenho como consultar?",
+    a: "A API M2M (Machine-to-Machine) com Client Credentials está planejada para Q3 2026. Ela permitirá criar, consultar e atualizar usuários programaticamente — sem envolver senhas, com scopes granulares e filtro por organização. É exatamente o que Auth0 e Keycloak oferecem em suas Management APIs.",
+  },
+  {
+    q: "Usuário sem CPF cadastrado consegue acessar os produtos normalmente?",
+    a: "Sim. O sistema usa cascata de matching: email é o primeiro nível de identificação. O CPF é o match perfeito quando disponível, mas não é bloqueante. Usuários sem CPF continuam acessando normalmente — o CPF é solicitado quando necessário para enriquecimento do perfil ou validação de CRM, nunca como barreira de acesso.",
+  },
+];
+
 export default function IntegrationModel() {
+  const [openFaq, setOpenFaq] = useState(new Set());
+  const toggleFaq = (idx) => {
+    setOpenFaq(prev => {
+      const next = new Set(prev);
+      next.has(idx) ? next.delete(idx) : next.add(idx);
+      return next;
+    });
+  };
+
   return (
     <div>
       {/* Hero */}
@@ -277,6 +314,41 @@ export default function IntegrationModel() {
                   A centralização não é apenas uma escolha técnica — é uma decisão de eficiência operacional.
                 </p>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Liderança */}
+      <section className="bg-[#fafafa]">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">
+          <div className="max-w-4xl mx-auto">
+            <div className="flex items-center gap-2 mb-2">
+              <HelpCircle className="w-5 h-5 text-[#ce0058]" />
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a]">Perguntas da Liderança</h2>
+            </div>
+            <p className="text-sm text-[#69656c] mb-8">Respostas para as dúvidas mais comuns de CTOs, diretores e gerentes de produto.</p>
+
+            <div className="space-y-3">
+              {LEADERSHIP_FAQ.map((item, idx) => {
+                const isOpen = openFaq.has(idx);
+                return (
+                  <div key={idx} className="bg-white rounded-2xl border border-[rgba(26,26,26,0.06)] overflow-hidden hover:shadow-md transition-all">
+                    <button
+                      onClick={() => toggleFaq(idx)}
+                      className="w-full flex items-center justify-between px-6 py-4 text-left"
+                    >
+                      <span className="text-sm font-semibold text-[#1a1a1a] pr-4">{item.q}</span>
+                      <ChevronDown className={`w-4 h-4 text-[#69656c] flex-shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                    </button>
+                    {isOpen && (
+                      <div className="px-6 pb-4 pt-0">
+                        <p className="text-sm text-[#49494d] leading-relaxed">{item.a}</p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

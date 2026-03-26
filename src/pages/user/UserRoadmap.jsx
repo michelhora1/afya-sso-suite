@@ -234,6 +234,40 @@ export default function UserRoadmap() {
         </div>
       </section>
 
+      {/* Backlog */}
+      <section className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-2">Backlog</h2>
+          <p className="text-sm text-[#69656c] mb-6">
+            Itens sem previsão definida. Conforme confirmarmos adesão com os times, esses itens sobem para o roadmap com quarter definido.
+          </p>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {[
+              { title: "Adesão WhiteBook", type: "Produto" },
+              { title: "Adesão iClinic", type: "Produto" },
+              { title: "Adesão Glic", type: "Produto" },
+              { title: "Adesão RX PRO", type: "Produto" },
+              { title: "Adesão Afya Papers", type: "Produto" },
+              { title: "Adesão Medical Harbour", type: "Produto" },
+              { title: "API M2M para gerenciamento de usuários", type: "Plataforma" },
+              { title: "Webhooks para sincronização em tempo real", type: "Plataforma" },
+              { title: "SAML Bridge para parceiros", type: "Plataforma" },
+            ].map(item => (
+              <div key={item.title} className="bg-white rounded-2xl border border-[rgba(26,26,26,0.06)] p-4 flex items-center justify-between hover:shadow-md transition-all">
+                <div className="flex items-center gap-3">
+                  <div className="w-2 h-2 rounded-full bg-[#d4d4d8]" />
+                  <span className="text-sm text-[#49494d]">{item.title}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-medium text-[#9ca3af] bg-[rgba(26,26,26,0.03)] px-2 py-0.5 rounded-full">{item.type}</span>
+                  <span className="text-[10px] font-bold text-[#9ca3af] bg-[rgba(26,26,26,0.04)] px-2 py-0.5 rounded-full">Sem previsão</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="bg-[#fafafa]">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-24 py-16">

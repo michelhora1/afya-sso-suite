@@ -279,38 +279,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Ecosystem Status */}
-      <section>
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-white">Ecossistema de Produtos</h2>
-          <span className="text-xs text-slate-500">Março 2026</span>
-        </div>
-
-        <div className="bento-card overflow-hidden">
-          <div className="grid grid-cols-1 divide-y divide-white/[0.04]">
-            {PRODUCTS.map(product => {
-              const status = STATUS_MAP[product.status];
-              return (
-                <div key={product.name} className="flex items-center justify-between px-5 py-3.5 table-row">
-                  <div className="flex items-center gap-3">
-                    <div className={`w-8 h-8 rounded-lg bg-gradient-to-br from-slate-800 to-slate-700 flex items-center justify-center border border-white/5`}>
-                      <span className="text-xs font-bold text-slate-300">
-                        {product.name.charAt(0)}
-                      </span>
-                    </div>
-                    <span className="text-sm font-medium text-slate-200">{product.name}</span>
-                  </div>
-                  <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full ${status.bg}`}>
-                    <div className={`w-1.5 h-1.5 rounded-full ${status.dot}`} />
-                    <span className={`text-xs font-medium ${status.text}`}>{status.label}</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* Quick Links */}
       <section>
         <h2 className="text-2xl font-bold text-white mb-6">Acesso Rápido</h2>
@@ -366,46 +334,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Roadmap Summary */}
+      {/* Roadmap CTA */}
       <section>
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-white">Roadmap Resumido</h2>
-          <NavLink to="/roadmap" className="flex items-center gap-1 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors">
-            Ver completo <ArrowRight className="w-3 h-3" />
-          </NavLink>
-        </div>
-        <div className="space-y-3">
-          {[
-            { q: "Q1 2026", title: "Base & Núcleo", items: ["OIDC Core + PKCE", "Cadastro Único v1", "Motor de Migração", "Trilha de Auditoria", "Console Admin 39pg"], status: "done" },
-            { q: "Q2 2026", title: "Dívidas & Cadastro", items: ["Import VUC", "Validação CRM", "Social Login (Google)", "OTP SMS", "Receita Pro v2", "Jornadas múltiplas", "Janela integração"], status: "current" },
-            { q: "Q3 2026", title: "Contas & Widgets", items: ["Portal de contas", "Biometria", "Widget entre produtos", "Widget perfil"], status: "planned" },
-            { q: "Q4 2026", title: "Escala & Corporativo", items: ["Educação Médica", "Pós-grad", "SSO Federado", "LGPD Avançado", "ENTRAID"], status: "planned" },
-          ].map(phase => (
-            <div key={phase.q} className="bento-card p-4 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6">
-              <div className="flex items-center gap-2 sm:w-36 flex-shrink-0">
-                <div className={`w-2.5 h-2.5 rounded-full ${
-                  phase.status === "done" ? "bg-emerald-400" :
-                  phase.status === "current" ? "bg-blue-400 animate-pulse" : "bg-slate-600"
-                }`} />
-                <div>
-                  <span className={`text-sm font-semibold ${
-                    phase.status === "done" ? "text-emerald-400" :
-                    phase.status === "current" ? "text-blue-400" : "text-slate-500"
-                  }`}>{phase.q}</span>
-                  <p className="text-[10px] text-slate-600">{phase.title}</p>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {phase.items.map(item => (
-                  <span key={item} className={`px-2.5 py-1 rounded-lg text-xs font-medium ${
-                    phase.status === "done" ? "bg-emerald-500/10 text-emerald-300" :
-                    phase.status === "current" ? "bg-blue-500/10 text-blue-300" : "bg-slate-800 text-slate-400"
-                  }`}>{item}</span>
-                ))}
-              </div>
+        <NavLink
+          to="/roadmap"
+          className="group bento-card p-5 flex items-center justify-between"
+        >
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-lg bg-blue-500/10">
+              <Sparkles className="w-4 h-4 text-blue-400" />
             </div>
-          ))}
-        </div>
+            <div>
+              <h3 className="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors">Roadmap Completo</h3>
+              <p className="text-xs text-slate-500">Q1 2026 a 2027+ — evolução do SSO & Cadastro Único</p>
+            </div>
+          </div>
+          <ArrowRight className="w-4 h-4 text-slate-600 group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all" />
+        </NavLink>
       </section>
     </div>
   );
