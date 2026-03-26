@@ -5,6 +5,250 @@
 
 ---
 
+## 0. POR QUE NÃO API DIRETA — DEFESA COMPLETA
+
+> Esta seção é a mais importante do documento. Cobre todos os ângulos de ataque possíveis sobre a decisão de não expor um endpoint `POST /auth/login`.
+
+### A decisão em uma frase
+
+**Quem controla o fluxo de login controla a segurança da credencial.** Se a senha sai do SSO e passa pelo produto, o SSO perde o controle — e o risco se multiplica por cada produto que toca a senha.
+
+---
+
+### Argumento 1: "É só um POST /auth/login. Simples, limpo, rápido."
+
+**Parece simples. Mas transfere responsabilidade de segurança do SSO para cada produto.**
+
+O que muda quando a senha passa pelo produto:
+
+| | Senha fica no SSO (Widget/OIDC) | Senha passa pelo produto (API direta) |
+|---|---|---|
+| **Quem vê a senha** | Apenas o SSO | SSO + cada produto que integra |
+| **XSS no frontend do produto** | Não captura senha (login é no SSO) | Captura email + senha em texto |
+| **Log acidental** | Impossível (produto não tem a senha) | Um `console.log(req.body)` expõe tudo |
+| **Sentry/Datadog captura body** | Body não contém senha | Body contém email + senha |
+| **Produto comprometido** | Atacante pega tokens temporários (1h) | Atacante pega senhas permanentes |
+| **Impacto do incidente** | Limitado a um produto | Acesso a todos os 13 produtos do ecossistema |
+
+**Resposta curta:** "Simples pra quem consome, perigoso pra quem protege. A simplicidade da integração vem do Widget, não de expor credenciais."
+
+---
+
+### Argumento 2: "A gente roda mTLS. A senha vai criptografada de ponta a ponta."
+
+**mTLS protege o trânsito. O risco da API direta não está no trânsito — está nas pontas.**
+
+Vetores que mTLS **não** protege:
+
+| Vetor | mTLS protege? | Risco real |
+|---|---|---|
+| Senha em memória no processo do produto | Não | Dump de memória em incidente captura senhas |
+| Logs de error tracker (Sentry, Datadog, New Relic) | Não | Body da request logado automaticamente com senha |
+| Structured logging sem redact | Não | `{ email: "dr@...", password: "123..." }` em plaintext no log |
+| Cache de request/response | Não | Senha cacheada em Redis/Memcached do produto |
+| XSS no frontend do produto | Não | JavaScript malicioso captura email+senha do formulário **antes** do envio |
+| Dependência npm maliciosa | Não | Package comprometido intercepta chamadas HTTP com body |
+
+**Resposta curta:** "mTLS é excelente para proteger o que trafega entre serviços. Mas a senha em API direta fica exposta nos dois lados do tubo — nos logs, na memória, no frontend. São vetores diferentes."
+
+---
+
+### Argumento 3: "Somos Afya. Não somos terceiros. Confiem na gente."
+
+**A arquitetura não pode depender de confiança organizacional. Ela precisa resistir a falhas humanas.**
+
+Cenários que independem de confiança:
+- Um dev do produto faz deploy de um `console.log(req.body)` em produção por acidente
+- Uma dependência npm é comprometida (supply chain attack — aconteceu com event-stream, ua-parser-js, colors.js)
+- Um XSS passa despercebido em code review e vai pra produção
+- O Sentry do produto está configurado pra capturar request body por default
+- Alguém configura um proxy de debug (Charles, Fiddler) em staging com log de body
+
+Nenhum desses cenários envolve má-fé. **São erros comuns do dia a dia de desenvolvimento.** E quando a senha está transitando pelo produto, qualquer um deles vira um incidente de segurança para 200k+ usuários.
+
+**Resposta curta:** "Não é sobre confiança. É sobre contenção de danos. O banco mantém o sistema de pagamentos isolado do site institucional — mesma empresa, mesmo princípio."
+
+---
+
+### Argumento 4: "Auth0 tem API. Keycloak tem API. Todo mundo tem API."
+
+**Têm — mas de gerenciamento, não de autenticação. Nenhum permite coletar senha via API.**
+
+| Provedor | Login via API direta? | O que a API deles faz |
+|---|---|---|
+| **Auth0** | **Não** — login é OIDC/OAuth2 apenas | Management API: CRUD de usuários, roles, orgs (M2M) |
+| **Okta** | **Não** — login é OIDC/OAuth2 apenas | Admin API: gestão de usuários e políticas (M2M) |
+| **Google Identity** | **Não** — login é OIDC apenas | Admin SDK: gestão de contas com service account |
+| **Azure AD** | **Não** — login é OIDC/OAuth2 apenas | Microsoft Graph: consulta e gestão (M2M) |
+| **Keycloak** | **Não** — login é OIDC/OAuth2 apenas | Admin REST API: CRUD com roles dedicados |
+| **Firebase Auth** | **Não** — login é via SDK client-side | Admin SDK: verificação e gestão server-side |
+
+O padrão é **unânime**: login via OIDC (senha fica com o IdP), gerenciamento via API administrativa separada com credenciais M2M.
+
+Nós estamos construindo exatamente o que eles oferecem: **API M2M com Client Credentials para gerenciamento** (Q3 2026). Isso é diferente de API de autenticação.
+
+**Resposta curta:** "A Management API da Auth0 não recebe senha. Ela gerencia usuários com client_credentials. Estamos construindo a mesma coisa pro Q3 2026."
+
+---
+
+### Argumento 5: "Eu quero controlar a tela de login. O widget não me dá controle."
+
+**O Widget é customizável. E o controle da tela pós-login é 100% do produto.**
+
+O que o Widget oferece:
+- Cores e logo do produto (branding completo)
+- Textos customizáveis
+- Campos de registro configuráveis por aplicação
+- Carousel e imagens personalizadas
+- Funciona como tela inline do produto (iframe) — o usuário não percebe que é o SSO
+
+O que o produto controla 100%:
+- Toda a experiência pós-login (dashboard, onboarding, features)
+- Layout da página onde o Widget está embarcado
+- Quando e onde mostrar o Widget
+- Fluxos condicionais baseados nos tokens recebidos
+
+**Se o Widget não atende um caso específico**, queremos entender o cenário exato. Já adaptamos o Widget para demandas específicas do Afya One (passwordless, jornadas múltiplas).
+
+**Resposta curta:** "O Widget é customizável em branding, campos e experiência. Se tem um caso que ele não cobre, vamos avaliar juntos — não vamos resolver com API que expõe senha."
+
+---
+
+### Argumento 6: "Eu preciso de auth server-to-server, sem usuário no meio."
+
+**Isso é outro caso de uso — e tem solução: Client Credentials Grant (M2M).**
+
+Caso de uso real: "Meu backend precisa consultar/criar/atualizar usuários programaticamente."
+
+Isso **não** é autenticação de usuário. É autenticação de **serviço**. A solução é Client Credentials:
+
+```
+POST /auth/token
+    grant_type=client_credentials
+    client_id=app_whitebook
+    client_secret=segredo_do_servico
+    scope=users:read
+
+→ retorna m2m_token (sem senha de usuário envolvida)
+```
+
+A diferença fundamental:
+- **Auth de usuário:** usuário fornece suas credenciais ao IdP (SSO) → recebe tokens pessoais
+- **Auth de serviço:** serviço usa suas próprias credenciais (client_id/secret) → recebe token administrativo com scopes limitados
+
+**Nenhuma senha de usuário é envolvida na API M2M.** Planejada para Q3 2026.
+
+**Resposta curta:** "Se a necessidade é server-to-server, a solução é Client Credentials — que não envolve senha de usuário. Diferente de API de login."
+
+---
+
+### Argumento 7: "A UX do redirect é ruim. O usuário sai do meu produto."
+
+**Com Widget, o usuário nunca sai do produto.**
+
+O Widget renderiza o login dentro da interface do produto via iframe. O usuário digita email e senha dentro da página do WhiteBook, com o visual do WhiteBook. Para o usuário, é como se fosse a tela de login do próprio produto.
+
+E mesmo com redirect OIDC:
+- O redirect é instantâneo (< 200ms)
+- A tela do SSO pode ter o branding do produto de origem
+- Após login, o retorno ao produto é automático
+- Sessão compartilhada: se já logou em outro produto Afya, nem vê a tela de login
+
+**Resposta curta:** "Com Widget, zero redirect — login inline com visual do produto. Com OIDC, redirect instantâneo com branding. Usuário não percebe."
+
+---
+
+### Argumento 8: "E se eu quiser implementar login social (Google/Apple) direto no meu app?"
+
+**O SSO já implementa login social — o produto não precisa fazer nada.**
+
+O SSO suporta:
+- **Google Sign-In** (Q2 2026)
+- **Apple Sign-In** (Q2 2026)
+
+Quando o usuário clica "Entrar com Google" no Widget ou na tela OIDC, o SSO cuida de todo o fluxo OAuth com o provedor social. O produto recebe os mesmos tokens JWT de sempre — não precisa saber se o login foi por senha, OTP ou Google.
+
+Se o produto implementar login social por conta própria:
+- Perde o vínculo com o Afya ID
+- Precisa fazer o merge de identidade manualmente
+- Não tem MFA/OTP do SSO
+- Sessão não é compartilhada com outros produtos
+
+**Resposta curta:** "Login social já está no SSO. O produto não precisa implementar nada — sai de graça via Widget/OIDC."
+
+---
+
+### Argumento 9: "Eu quero fazer autenticação offline / sem redirect / edge case X."
+
+**Na esmagadora maioria dos casos, Widget ou OIDC PKCE atendem.**
+
+Se existe um caso de uso genuinamente não coberto, o caminho é:
+1. Descrever o caso de uso específico
+2. Avaliar junto com o time Foundation
+3. Desenhar uma solução que não exponha credenciais
+
+**O que não fazemos:** abrir um endpoint genérico de autenticação direta para resolver um edge case. A solução precisa ser proporcional ao problema.
+
+Exemplos de edge cases que já resolvemos:
+- **Afya One passwordless:** jornada 100% OTP, sem senha
+- **Múltiplas jornadas de cadastro:** campos diferentes por produto
+- **Receita Pro v2:** migração de auth legacy para SSO mantendo sessão
+
+**Resposta curta:** "Se tem um caso não coberto, vamos resolver juntos. Mas a solução nunca vai ser expor credenciais."
+
+---
+
+### Argumento 10: "Isso tudo é teoria. Na prática, qual o risco real?"
+
+**Incidentes reais na indústria onde senhas transitando por aplicações causaram problemas:**
+
+- **Twitter (2018):** bug fez senhas serem registradas em log interno em plaintext. Afetou 330M de usuários. Se as senhas não transitassem pelas aplicações internas, o log não teria o que capturar.
+
+- **Facebook (2019):** senhas de centenas de milhões de usuários armazenadas em plaintext em logs internos acessíveis a engenheiros. Descoberto anos depois.
+
+- **GitHub (2018):** bug registrou senhas em plaintext em log interno durante reset de senha.
+
+- **Uber (2016):** credenciais de acesso expostas em repositório GitHub, dando acesso à base de 57M de usuários.
+
+O padrão desses incidentes: **a senha transitou por um sistema que não deveria ter visto ela**. Logs, memória, cache, repositórios. Nenhum deles foi um ataque externo — foram erros internos em empresas com times de segurança sofisticados.
+
+**Resposta curta:** "Twitter, Facebook, GitHub — todos tiveram senhas em logs por terem a senha transitando por sistemas internos. Não é teoria."
+
+---
+
+### RESUMO VISUAL — Para usar como slide ou cola
+
+```
+┌─────────────────────────────────────────────────┐
+│            POR QUE NÃO API DIRETA?              │
+├─────────────────────────────────────────────────┤
+│                                                 │
+│  1. SEGURANÇA                                   │
+│     Senha no produto = ponto de ataque          │
+│     200k+ usuários em risco se 1 produto cai    │
+│                                                 │
+│  2. PADRÃO DE MERCADO                           │
+│     Auth0, Okta, Google, Microsoft, Keycloak    │
+│     NENHUM expõe endpoint de login direto       │
+│                                                 │
+│  3. COMPLIANCE (LGPD)                           │
+│     1 controlador de senha vs N controladores   │
+│     Auditoria centralizada vs fragmentada       │
+│                                                 │
+│  4. PRATICIDADE                                 │
+│     Widget: integração em horas                 │
+│     OIDC: integração em dias                    │
+│     API M2M (gerenciamento): Q3 2026            │
+│                                                 │
+│  5. INCIDENTES REAIS                            │
+│     Twitter, Facebook, GitHub = senha em logs   │
+│     Porque a senha transitava por sistemas      │
+│                                                 │
+└─────────────────────────────────────────────────┘
+```
+
+---
+
 ## 1. MODELO DE AUTENTICAÇÃO
 
 ### "Por que não posso ter um POST /auth/login que recebe email e senha?"
