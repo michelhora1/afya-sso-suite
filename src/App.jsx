@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import DocsLayout from "./layouts/DocsLayout";
 import UserLayout from "./layouts/UserLayout";
+import PasswordGate from "./components/PasswordGate";
 
 /* ── Dev Portal Pages ──────────────────────────────────────── */
 const Home = lazy(() => import("./pages/Home"));
@@ -50,6 +51,7 @@ function UserLoader() {
 
 export default function App() {
   return (
+    <PasswordGate>
     <Routes>
       {/* ── Executive / User-facing site (light theme) ── */}
       <Route path="/user/*" element={
@@ -89,5 +91,6 @@ export default function App() {
         </DocsLayout>
       } />
     </Routes>
+    </PasswordGate>
   );
 }
